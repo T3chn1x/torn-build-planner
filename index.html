@@ -1010,18 +1010,23 @@ function renderStyles() {
   const sel = PLAYSTYLES.find(s => s.id === activeStyleId);
   if (sel) {
     detailBox.innerHTML = `
-      <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">${sel.name} &mdash; Strategy &amp; Gym Breakdown</div>
-      <div><strong>Gyms Used:</strong> ${sel.gyms}</div>
-      <div><strong>Strengths:</strong> ${sel.pros}</div>
-      <div><strong>Trade-offs:</strong> ${sel.cons}</div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="background:#2563eb;color:#ffffff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:5px;text-transform:uppercase;letter-spacing:0.04em;">&#128214; Detailed Build Info</span>
+        <span style="font-weight:800;color:#0f172a;font-size:13.5px;">${sel.name} &mdash; How This Build Plays</span>
+      </div>
+      <div style="margin-bottom:4px;">&#9989; <strong>Strengths:</strong> ${sel.pros}</div>
+      <div style="margin-bottom:4px;">&#9888;&#65039; <strong>Trade-offs:</strong> ${sel.cons}</div>
+      <div>&#127947;&#65039; <strong>Gyms Used:</strong> ${sel.gyms}</div>
     `;
   } else {
     detailBox.innerHTML = `
-      <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">Custom Stat Ratio Weights</div>
-      <div>You are using custom ratio weights. To unlock <strong>Balboas/Frontline (7.5 dots)</strong>, keep your top pair &ge; 25% higher than your bottom pair. To unlock an <strong>8.0 Specialist Gym</strong>, keep your #1 stat &ge; 25% higher than your #2 stat.</div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="background:#2563eb;color:#ffffff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:5px;text-transform:uppercase;letter-spacing:0.04em;">&#128214; Detailed Build Info</span>
+        <span style="font-weight:800;color:#0f172a;font-size:13.5px;">Custom Stat Ratio Weights</span>
+      </div>
+      <div>&#127947;&#65039; <strong>Specialist Unlock Rules:</strong> Keep your top stat pair &ge; 25% higher than your bottom pair for <strong>Balboas/Frontline (7.5 dots)</strong>, and keep your #1 stat &ge; 25% higher than your #2 stat for an <strong>8.0 Specialist Gym</strong>.</div>
     `;
   }
-}
 
 function selectStyle(id) {
   activeStyleId = id;
