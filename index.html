@@ -238,15 +238,47 @@
     justify-content: space-between;
   }
   .advisor-banner {
-    background: #eff6ff;
-    border: 1px solid #93c5fd;
-    border-left: 5px solid var(--blue);
-    border-radius: 10px;
-    padding: 12px 16px;
-    margin-bottom: 18px;
-    font-size: 13px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 2px solid #f59e0b;
+    border-left: 7px solid #d97706;
+    border-radius: 11px;
+    padding: 15px 18px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: #1e293b;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.14);
   }
-  .advisor-banner strong { color: #1e3a8a; }
+  .advisor-banner .train-pill {
+    display: inline-block;
+    background: #d97706;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-right: 8px;
+    text-transform: uppercase;
+  }
+  .advisor-banner .train-stat {
+    font-size: 16px;
+    font-weight: 800;
+    color: #b45309;
+    text-decoration: underline;
+  }
+  .guide-divider {
+    background: #0f172a;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin: 0 auto 14px auto;
+    max-width: 790px;
+  }
 
   .blueprint-page {
     max-width: 790px;
@@ -628,6 +660,7 @@
   </div>
 
   <div class="advisor-banner no-print" id="liveAdvisor"></div>
+  <div class="guide-divider no-print">&darr; Your Custom Build Guide &amp; Roadmap Is Generated Below &darr;</div>
   <div id="blueprintOutput"></div>
 
 </div>
