@@ -818,9 +818,13 @@ async function importFromTornAPI() {
       avatarDataUrl = await convertImgUrlToDataUrl(imgUrl);
     }
 
-    status.textContent = `Imported ${prof.name || 'Player'} successfully! (API key not saved)`;
-    status.style.color = '#059669';
     updateAll();
+    status.innerHTML = `Imported <strong>${prof.name || 'Player'}</strong>! <button type="button" class="btn btn-primary" style="padding:4px 10px;font-size:12px;margin-left:6px;" onclick="document.getElementById('liveAdvisor').scrollIntoView({behavior:'smooth'})">See Your Plan Below &darr;</button>`;
+    status.style.color = '#059669';
+    setTimeout(() => {
+      document.getElementById('liveAdvisor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 350);
+
   } catch (err) {
     status.textContent = `Could not import: ${err.message}. Check that your key is Limited Access.`;
     status.style.color = '#b91c1c';
@@ -1002,12 +1006,17 @@ function updateAll() {
     `<strong>Support This Tool:</strong> ${savingsLead}Found this planner helpful? Send a Xanax or tip to <strong>T-Chap [4279727]</strong> to support ongoing updates!`;
 
   document.getElementById('liveAdvisor').innerHTML = `
-    <strong>LIVE TRAIN NEXT ADVISOR:</strong> Train <strong>${adv.pick.label}</strong> right now
-    ${adv.pick.deficit > 100 ? `(needs <strong>+${fmt(adv.pick.deficit)}</strong> to sync with your ${st.rDef}:${st.rDex}:${st.rStr}:${st.rSpd} ratio)` : '(all stats aligned!)'}.<br>
-    <strong>Specialist Guardrails:</strong>
-    Balboas (Def+Dex &ge; 1.25&times; Str+Spd): <strong>${adv.balboasOk ? 'QUALIFIED (+' + fmt(adv.pairDefDex - adv.balboasReq) + ' buffer)' : 'Need +' + fmt(adv.balboasReq - adv.pairDefDex)}</strong> &middot;
-    8.0 Gym (${adv.top1.label} &ge; 1.25&times; ${adv.top2.label}): <strong>${adv.isoOk ? 'QUALIFIED (+' + fmt(adv.top1.val - adv.isoReq) + ' buffer)' : 'Need +' + fmt(adv.isoReq - adv.top1.val)}</strong>
-    ${st.skippedSavings > 0 ? ` &middot; <strong>Saved $${st.skippedSavings}M</strong> in skipped fees!` : ''}
+    <div style="margin-bottom:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+      <span style="display:inline-block;background:#dc2626;color:#ffffff;font-weight:800;font-size:12px;letter-spacing:0.04em;padding:4px 10px;border-radius:6px;text-transform:uppercase;">&#128680; LIVE TRAIN NEXT ADVISOR</span>
+      <span style="font-size:15px;font-weight:700;">Train <span class="train-stat">${adv.pick.label}</span> right now</span>
+      <span>${adv.pick.deficit > 100 ? `(needs <strong>+${fmt(adv.pick.deficit)}</strong> to sync with your ${st.rDef}:${st.rDex}:${st.rStr}:${st.rSpd} ratio)` : '(all stats aligned!)'}</span>
+    </div>
+    <div style="font-size:12.5px;color:#334155;">
+      <strong>Specialist Guardrails:</strong>
+      Balboas (Def+Dex &ge; 1.25&times; Str+Spd): <strong>${adv.balboasOk ? 'QUALIFIED (+' + fmt(adv.pairDefDex - adv.balboasReq) + ' buffer)' : 'Need +' + fmt(adv.balboasReq - adv.pairDefDex)}</strong> &middot;
+      8.0 Gym (${adv.top1.label} &ge; 1.25&times; ${adv.top2.label}): <strong>${adv.isoOk ? 'QUALIFIED (+' + fmt(adv.top1.val - adv.isoReq) + ' buffer)' : 'Need +' + fmt(adv.isoReq - adv.top1.val)}</strong>
+      ${st.skippedSavings > 0 ? ` &middot; <strong>Saved $${st.skippedSavings}M</strong> in skipped fees!` : ''}
+    </div>
   `;
 
   const pctDef = ((st.rDef / st.rSum) * 100).toFixed(2);
