@@ -922,56 +922,6 @@ async function importFromTornAPI() {
   }
 }
 
-      renderGyms();
-    }
-
-    if (jobData) {
-      const jType = (jobData.company_type || jobData.name || jobData.type || '').toString().toLowerCase();
-      if (jType.includes('music') || jobData.company_type === 12) {
-        document.getElementById('companyPerk').value = 'music';
-      } else if (jType.includes('fitness') || jobData.company_type === 21) {
-        document.getElementById('companyPerk').value = 'fitness';
-      } else if (jType.includes('strip') || jobData.company_type === 24 || jobData.company_type === 25) {
-        document.getElementById('companyPerk').value = 'strip';
-      } else if (jType.includes('adult') || jobData.company_type === 19) {
-        document.getElementById('companyPerk').value = 'an';
-      } else if (jType.includes('education')) {
-        document.getElementById('companyPerk').value = 'edu_music';
-      }
-    }
-
-    const facPerks = perksData.faction || data.faction_perks || [];
-    if (Array.isArray(facPerks)) {
-      const gymPerks = facPerks
-        .map(p => {
-          const m = String(p).match(/\+\s*(\d+)%.*gym\s+gains/i);
-          return m ? Number(m[1]) : 0;
-        })
-        .filter(n => n > 0);
-      if (gymPerks.length > 0) {
-        const avgStead = Math.round(gymPerks.reduce((a, b) => a + b, 0) / gymPerks.length);
-        document.getElementById('steadfastPct').value = avgStead;
-      }
-    }
-
-    const imgUrl = prof.image || prof.profile_image;
-    if (imgUrl) {
-      avatarDataUrl = await convertImgUrlToDataUrl(imgUrl);
-    }
-
-
-    updateAll();
-    status.innerHTML = `Imported <strong>${prof.name || 'Player'}</strong> (${ALL_GYMS_DATA[document.getElementById('activeGym').value]?.name || 'Gym'})! <button type="button" class="btn btn-primary" style="padding:4px 10px;font-size:12px;margin-left:6px;" onclick="document.getElementById('liveAdvisor').scrollIntoView({behavior:'smooth'})">See Your Plan Below &darr;</button>`;
-    status.style.color = '#059669';
-    setTimeout(() => {
-      document.getElementById('liveAdvisor').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 350);
-  } catch (err) {
-    status.textContent = `Could not import: ${err.message}. Check that your key is Limited Access.`;
-    status.style.color = '#b91c1c';
-  }
-}
-
 function renderGyms() {
   const wrap = document.getElementById('gymChecklist');
   wrap.innerHTML = HEAVY_GYMS.map((g, idx) => `
