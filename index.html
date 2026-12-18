@@ -777,6 +777,17 @@ async function convertImgUrlToDataUrl(url) {
   }
 }
 
+const TORN_GYM_ID_MAP = {
+  1: 'premier', 2: 'averagejoes', 3: 'woodys', 4: 'beachbobs',
+  5: 'silver', 6: 'pourfemme', 7: 'davies', 8: 'global',
+  9: 'knuckledusters', 10: 'pioneer', 11: 'anarchy', 12: 'core',
+  13: 'racing', 14: 'complete', 15: 'legs', 16: 'deepburn',
+  17: 'apollo', 18: 'gunshop', 19: 'force', 20: 'chachas',
+  21: 'atlas', 22: 'lastround', 23: 'edge', 24: 'georges',
+  25: 'balboas', 26: 'frontline', 27: 'gym3000', 28: 'isoyamas',
+  29: 'totalrebound', 30: 'elites', 31: 'sportsscience', 32: 'sportsscience'
+};
+
 async function importFromTornAPI() {
   const key = document.getElementById('apiKeyInput').value.trim();
   const status = document.getElementById('apiStatus');
@@ -788,43 +799,77 @@ async function importFromTornAPI() {
   status.textContent = 'Connecting to Torn API...';
   status.style.color = '#1d4ed8';
   try {
-    const endpoint = ['https://api', '.torn.com', '/v2/user/', '?selections=profile,battlestats,bars&key='].join('') + encodeURIComponent(key);
+    const endpoint = ['https://api', '.torn.com', '/user/', '?selections=profile,battlestats,gym,bars,job,perks,money&key='].join('') + encodeURIComponent(key);
     const res = await fetch(endpoint);
     const data = await res.json();
     if (data.error) throw new Error(data.error.error || 'API Error');
 
-    const prof = data.profile || data;
-    const bs = data.battlestats || data;
-    const bars = data.bars || data;
+    if (data.name) document.getElementById('playerName').value = data.name;
+    if (data.player_id) document.getElementById('playerId').value = data.player_id;
+    if (data.strength !== undefined) document.getElementById('statStr').value = Math.round(data.strength);
+    if (data.defense !== undefined) document.getElementById('statDef').value = Math.round(data.defense);
+    if (data.speed !== undefined) document.getElementById('statSpd').value = Math.round(data.speed);
+    if (data.dexterity !== undefined) document.getElementById('statDex').value = Math.round(data.dexterity);
 
-    if (prof.name) document.getElementById('playerName').value = prof.name;
-    if (prof.id || prof.player_id) document.getElementById('playerId').value = prof.id || prof.player_id;
+    const maxE = data.energy && data.energy.maximum ? data.energy.maximum : 150;
+    document.getElementById('isDonator').checked = maxE >= 150 || Boolean(data.donator);
 
-    const strVal = bs.strength && typeof bs.strength === 'object' ? bs.strength.value : bs.strength;
-    const defVal = bs.defense && typeof bs.defense === 'object' ? bs.defense.value : bs.defense;
-    const spdVal = bs.speed && typeof bs.speed === 'object' ? bs.speed.value : bs.speed;
-    const dexVal = bs.dexterity && typeof bs.dexterity === 'object' ? bs.dexterity.value : bs.dexterity;
+    if (data.money_onhand !== undefined) {
+      document.getElementById('cashMillions').value = Math.floor(data.money_onhand / 1000000);
+    }
 
-    if (strVal !== undefined) document.getElementById('statStr').value = Math.round(strVal);
-    if (defVal !== undefined) document.getElementById('statDef').value = Math.round(defVal);
-    if (spdVal !== undefined) document.getElementById('statSpd').value = Math.round(spdVal);
-    if (dexVal !== undefined) document.getElementById('statDex').value = Math.round(dexVal);
+    if (data.active_gym && TORN_GYM_ID_MAP[data.active_gym]) {
+      const mappedGym = TORN_GYM_ID_MAP[data.active_gym];
+      document.getElementById('activeGym').value = mappedGym;
+      const activePos = GYM_ORDER.indexOf(mappedGym);
+      HEAVY_GYMS.forEach(g => {
+        const gPos = GYM_ORDER.indexOf(g.id);
+        if (gPos >= 0 && gPos <= activePos) {
+          g.unlocked = true;
+          if (g.id === mappedGym) g.paid = true;
+        }
+      });
+      renderGyms();
+    }
 
-    const maxE = bars.energy && bars.energy.maximum ? bars.energy.maximum : 150;
-    document.getElementById('isDonator').checked = maxE >= 150 || Boolean(prof.donator_status);
+    if (data.job) {
+      const jType = (data.job.company_type || data.job.job || '').toString().toLowerCase();
+      if (jType.includes('music') || data.job.company_type === 12) {
+        document.getElementById('companyPerk').value = 'music';
+      } else if (jType.includes('fitness') || data.job.company_type === 21) {
+        document.getElementById('companyPerk').value = 'fitness';
+      } else if (jType.includes('strip') || data.job.company_type === 24 || data.job.company_type === 25) {
+        document.getElementById('companyPerk').value = 'strip';
+      } else if (jType.includes('adult') || data.job.company_type === 19) {
+        document.getElementById('companyPerk').value = 'an';
+      } else if (jType.includes('education')) {
+        document.getElementById('companyPerk').value = 'edu_music';
+      }
+    }
 
-    const imgUrl = prof.image || prof.profile_image;
-    if (imgUrl) {
-      avatarDataUrl = await convertImgUrlToDataUrl(imgUrl);
+    if (Array.isArray(data.faction_perks)) {
+      const gymPerks = data.faction_perks
+        .map(p => {
+          const m = p.match(/\+\s*(\d+)%.*gym\s+gains/i);
+          return m ? Number(m[1]) : 0;
+        })
+        .filter(n => n > 0);
+      if (gymPerks.length > 0) {
+        const avgStead = Math.round(gymPerks.reduce((a, b) => a + b, 0) / gymPerks.length);
+        document.getElementById('steadfastPct').value = avgStead;
+      }
+    }
+
+    if (data.profile_image) {
+      avatarDataUrl = await convertImgUrlToDataUrl(data.profile_image);
     }
 
     updateAll();
-    status.innerHTML = `Imported <strong>${prof.name || 'Player'}</strong>! <button type="button" class="btn btn-primary" style="padding:4px 10px;font-size:12px;margin-left:6px;" onclick="document.getElementById('liveAdvisor').scrollIntoView({behavior:'smooth'})">See Your Plan Below &darr;</button>`;
+    status.innerHTML = `Imported <strong>${data.name || 'Player'}</strong> (${ALL_GYMS_DATA[document.getElementById('activeGym').value]?.name || 'Gym'})! <button type="button" class="btn btn-primary" style="padding:4px 10px;font-size:12px;margin-left:6px;" onclick="document.getElementById('liveAdvisor').scrollIntoView({behavior:'smooth'})">See Your Plan Below &darr;</button>`;
     status.style.color = '#059669';
     setTimeout(() => {
       document.getElementById('liveAdvisor').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 350);
-
   } catch (err) {
     status.textContent = `Could not import: ${err.message}. Check that your key is Limited Access.`;
     status.style.color = '#b91c1c';
