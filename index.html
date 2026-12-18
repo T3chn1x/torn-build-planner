@@ -1005,11 +1005,49 @@ function updateAll() {
   document.getElementById('donateText').innerHTML =
     `<strong>Support This Tool:</strong> ${savingsLead}Found this planner helpful? Send a Xanax or tip to <strong>T-Chap [4279727]</strong> to support ongoing updates!`;
 
+  const gymDots = {
+    apollo: { name: 'Apollo', str: 6.0, spd: 6.0, def: 6.2, dex: 6.2 },
+    gunshop: { name: 'Gun Shop', str: 6.6, spd: 6.4, def: 6.2, dex: 6.2 },
+    force: { name: 'Force Training', str: 6.4, spd: 6.6, def: 6.4, dex: 6.8 },
+    chachas: { name: "Cha Cha's", str: 6.4, spd: 6.4, def: 6.8, dex: 7.0 },
+    atlas: { name: 'Atlas', str: 7.0, spd: 6.4, def: 6.4, dex: 6.5 },
+    lastround: { name: 'Last Round', str: 6.8, spd: 7.0, def: 6.5, dex: 6.5 },
+    edge: { name: 'The Edge', str: 6.8, spd: 6.8, def: 7.0, dex: 7.0 },
+    georges: { name: "George's", str: 7.3, spd: 7.3, def: 7.3, dex: 7.3 }
+  };
+  const chachaUnlocked = HEAVY_GYMS.find(g => g.id === 'chachas')?.unlocked;
+  const georgesPaid = HEAVY_GYMS.find(g => g.id === 'georges')?.paid;
+  const k = adv.pick.key;
+  let quickInstruction = '';
+
+  if (georgesPaid && adv.isoOk && adv.top1.key === k) {
+    const spec8 = { def: "Mr. Isoyama's", str: 'Gym 3000', spd: 'Total Rebound', dex: 'The Elites' }[k];
+    quickInstruction = `Use <strong>${spec8} (8.0 dots)</strong> for <strong>${adv.pick.label}</strong> (50 E/train — keep 2nd stat &le; 79% of primary).`;
+  } else if (chachaUnlocked && adv.balboasOk && (k === 'def' || k === 'dex')) {
+    quickInstruction = `Use <strong>Balboas Gym (7.5 dots)</strong> for <strong>${adv.pick.label}</strong> (25 E/train — build +28% lead before George's; skip Atlas/Last Round/Edge).`;
+  } else if (chachaUnlocked && (st.str + st.spd) >= (st.def + st.dex) * 1.25 && (k === 'str' || k === 'spd')) {
+    quickInstruction = `Use <strong>Frontline Fitness (7.5 dots)</strong> for <strong>${adv.pick.label}</strong> (25 E/train — skip late Heavy-Weight gym fees).`;
+  } else {
+    const ownedIds = HEAVY_GYMS.filter(g => g.paid).map(g => g.id);
+    if (!ownedIds.includes(st.activeGym) && gymDots[st.activeGym]) ownedIds.push(st.activeGym);
+    let best = gymDots[st.activeGym] || gymDots.gunshop;
+    ownedIds.forEach(id => {
+      if (gymDots[id] && gymDots[id][k] > best[k]) best = gymDots[id];
+    });
+    const nextHint = !chachaUnlocked
+      ? `keep lower stats parked &amp; skip Force/Cha Cha's fees to save $35M`
+      : `train until Specialist Gym ratio qualifies`;
+    quickInstruction = `Use <strong>${best.name} (${best[k].toFixed(1)} dots)</strong> for <strong>${adv.pick.label}</strong> (${nextHint}).`;
+  }
+
   document.getElementById('liveAdvisor').innerHTML = `
     <div style="margin-bottom:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
       <span style="display:inline-block;background:#dc2626;color:#ffffff;font-weight:800;font-size:12px;letter-spacing:0.04em;padding:4px 10px;border-radius:6px;text-transform:uppercase;">&#128680; LIVE TRAIN NEXT ADVISOR</span>
       <span style="font-size:15px;font-weight:700;">Train <span class="train-stat">${adv.pick.label}</span> right now</span>
       <span>${adv.pick.deficit > 100 ? `(needs <strong>+${fmt(adv.pick.deficit)}</strong> to sync with your ${st.rDef}:${st.rDex}:${st.rStr}:${st.rSpd} ratio)` : '(all stats aligned!)'}</span>
+    </div>
+    <div style="font-size:13px;color:#0f172a;background:rgba(255,255,255,0.65);border:1px solid #fcd34d;border-radius:6px;padding:6px 10px;margin-bottom:6px;">
+      <strong>Quick Action &amp; Gym:</strong> ${quickInstruction}
     </div>
     <div style="font-size:12.5px;color:#334155;">
       <strong>Specialist Guardrails:</strong>
@@ -1018,6 +1056,7 @@ function updateAll() {
       ${st.skippedSavings > 0 ? ` &middot; <strong>Saved $${st.skippedSavings}M</strong> in skipped fees!` : ''}
     </div>
   `;
+
 
   const pctDef = ((st.rDef / st.rSum) * 100).toFixed(2);
   const pctDex = ((st.rDex / st.rSum) * 100).toFixed(2);
