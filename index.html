@@ -502,6 +502,16 @@
     </div>
     <a class="donate-btn" href="https://www.torn.com/profiles.php?XID=4279727" target="_blank" rel="noopener">Tip T-Chap [4279727] in Torn</a>
   </div>
+  
+  <div class="no-print" style="background:#ffffff;border:1px solid #cbd5e1;border-left:5px solid #2563eb;border-radius:10px;padding:13px 16px;margin-bottom:16px;font-size:13px;color:#334155;">
+    <strong style="color:#0f172a;font-size:14px;display:block;margin-bottom:5px;">How to Generate Your Custom Build Roadmap:</strong>
+    <ol style="padding-left:18px;margin:0;line-height:1.5;">
+      <li><strong>Auto-Fill or Enter Stats:</strong> Paste a <strong>Limited Access</strong> Torn API key in Section 1 (or fill in Sections 2&ndash;3 manually).</li>
+      <li><strong>Pick Your Build Ratio:</strong> Choose a preset playstyle in Section 4 (such as <em>Baldr's</em> or <em>Hank's</em>) or enter custom weights.</li>
+      <li><strong>Select Owned Books:</strong> Expand Section 5 to check off any training or war books you own for custom timing.</li>
+      <li><strong>Check Your Advisor &amp; Export:</strong> Review the red <strong>Live Train Next Advisor</strong> below, then click <strong>Export Blueprint PDF</strong> (enable <em>Background graphics</em> in print settings) or <strong>Copy Discord Summary</strong>.</li>
+    </ol>
+  </div>
 
   <div class="controls-wrap no-print">
     <div class="sec-bar">
@@ -525,10 +535,10 @@
     <div class="sec-body">
       <div class="grid-4" style="margin-bottom:10px;">
         <label class="field">Player Name
-          <input type="text" id="playerName" value="T-Chap" oninput="updateAll()" />
+          <input type="text" id="playerName" placeholder="Your Torn Name" oninput="updateAll()" />
         </label>
         <label class="field">Player ID
-          <input type="text" id="playerId" value="4279727" oninput="updateAll()" />
+          <input type="text" id="playerId" placeholder="e.g. 1234567" oninput="updateAll()" />
         </label>
         <label class="field">Upload Avatar (Optional)
           <input type="file" id="avatarUpload" accept="image/*" onchange="handleAvatarFile(event)" />
@@ -544,16 +554,16 @@
       </div>
       <div class="grid-4">
         <label class="field">Current Strength
-          <input type="number" id="statStr" value="256036" min="0" oninput="updateAll()" />
+          <input type="number" id="statStr" placeholder="0" min="0" oninput="updateAll()" />
         </label>
         <label class="field">Current Defense
-          <input type="number" id="statDef" value="257453" min="0" oninput="updateAll()" />
+          <input type="number" id="statDef" placeholder="0" min="0" oninput="updateAll()" />
         </label>
         <label class="field">Current Speed
-          <input type="number" id="statSpd" value="254584" min="0" oninput="updateAll()" />
+          <input type="number" id="statSpd" placeholder="0" min="0" oninput="updateAll()" />
         </label>
         <label class="field">Current Dexterity
-          <input type="number" id="statDex" value="259258" min="0" oninput="updateAll()" />
+          <input type="number" id="statDex" placeholder="0" min="0" oninput="updateAll()" />
         </label>
       </div>
       <div class="toggle-row">
@@ -701,8 +711,8 @@
 const GYM_ORDER = Object.keys(ALL_GYMS_DATA);
 
 const HEAVY_GYMS = [
-  { id: 'apollo', name: 'Apollo', energy: 31260, fee: 7.5, unlocked: true, paid: true },
-  { id: 'gunshop', name: 'Gun Shop', energy: 36610, fee: 10, unlocked: true, paid: true },
+  { id: 'apollo', name: 'Apollo', energy: 31260, fee: 7.5, unlocked: false, paid: false},
+  { id: 'gunshop', name: 'Gun Shop', energy: 36610, fee: 10,unlocked: false, paid: false},
   { id: 'force', name: 'Force Training', energy: 46640, fee: 15, unlocked: false, paid: false },
   { id: 'chachas', name: "Cha Cha's", energy: 56520, fee: 20, unlocked: false, paid: false },
   { id: 'atlas', name: 'Atlas', energy: 67775, fee: 30, unlocked: false, paid: false },
@@ -750,10 +760,10 @@ const PLAYSTYLES = [
 ];
 
 const BOOKS_DB = [
-  { id: 'self_def', name: 'Self Defense In The Workplace', effect: '+30% Defense gym gains (31d)', timing: 'Use at 50M+ Defense inside Mr. Isoyama\'s (8.0 Def) with max Sports Science & FHCs.', checked: true },
-  { id: 'memories', name: 'Memories And Mammaries', effect: 'Repeats last used book (31d)', timing: 'Read immediately on Day 31 after your best +30% gym book for 62 consecutive days.', checked: true },
-  { id: 'face_handsome', name: 'Keeping Your Face Handsome', effect: '+5% Defense up to 10M cap', timing: 'Hold until base Defense hits 200,000,000 (or reaches 200M by Day 31) for full +10M.', checked: true },
-  { id: 'fight_asshole', name: 'Fight Like An Asshole', effect: '+25% passive all stats (31d)', timing: 'Save for Elimination, Territory Wars, or high-stakes Ranked War months.', checked: true },
+  { id: 'self_def', name: 'Self Defense In The Workplace', effect: '+30% Defense gym gains (31d)', timing: 'Use at 50M+ Defense inside Mr. Isoyama\'s (8.0 Def) with max Sports Science & FHCs.', checked: false },
+  { id: 'memories', name: 'Memories And Mammaries', effect: 'Repeats last used book (31d)', timing: 'Read immediately on Day 31 after your best +30% gym book for 62 consecutive days.', checked: false },
+  { id: 'face_handsome', name: 'Keeping Your Face Handsome', effect: '+5% Defense up to 10M cap', timing: 'Hold until base Defense hits 200,000,000 (or reaches 200M by Day 31) for full +10M.', checked: false },
+  { id: 'fight_asshole', name: 'Fight Like An Asshole', effect: '+25% passive all stats (31d)', timing: 'Save for Elimination, Territory Wars, or high-stakes Ranked War months.', checked: false },
   { id: 'gym_grunting', name: 'Gym Grunting', effect: '+30% Strength gym gains (31d)', timing: 'Use at 50M+ Strength inside Gym 3000 (8.0) or George\'s (7.3) during Str catch-up.', checked: false },
   { id: 'speed_3', name: 'Speed 3', effect: '+30% Speed gym gains (31d)', timing: 'Use at 50M+ Speed inside Total Rebound (8.0) or George\'s (7.3) during Spd catch-up.', checked: false },
   { id: 'limbo_101', name: 'Limbo Lovers 101', effect: '+30% Dexterity gym gains (31d)', timing: 'Use at 50M+ Dexterity inside The Elites (8.0) or Balboas (7.5).', checked: false },
