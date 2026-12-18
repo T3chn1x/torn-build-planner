@@ -665,6 +665,41 @@
 
 </div>
 <script>
+  const ALL_GYMS_DATA = {
+  premier: { name: 'Premier Fitness', energy: 200, str: 2.0, spd: 2.0, def: 2.0, dex: 2.0 },
+  averagejoes: { name: 'Average Joes', energy: 500, str: 2.4, spd: 2.4, def: 2.8, dex: 2.4 },
+  woodys: { name: "Woody's Workout", energy: 1000, str: 2.8, spd: 3.2, def: 3.0, dex: 2.8 },
+  beachbobs: { name: 'Beach Bobs', energy: 2000, str: 3.2, spd: 3.2, def: 3.2, dex: 3.0 },
+  silver: { name: 'Silver Gym', energy: 2750, str: 3.4, spd: 3.6, def: 3.4, dex: 3.2 },
+  pourfemme: { name: 'Pour Femme', energy: 3000, str: 3.4, spd: 3.6, def: 3.6, dex: 3.8 },
+  davies: { name: 'Davies Den', energy: 3500, str: 3.7, spd: 3.7, def: 3.7, dex: 3.7 },
+  global: { name: 'Global Gym', energy: 4000, str: 4.0, spd: 4.0, def: 4.0, dex: 4.0 },
+  knuckledusters: { name: 'Knuckle Dusters', energy: 6000, str: 4.8, spd: 4.4, def: 4.0, dex: 4.2 },
+  pioneer: { name: 'Pioneer Fitness', energy: 7000, str: 4.4, spd: 4.6, def: 4.8, dex: 4.4 },
+  anarchy: { name: 'Anarchy', energy: 8000, str: 5.0, spd: 4.6, def: 5.2, dex: 4.6 },
+  core: { name: 'Core', energy: 11000, str: 5.0, spd: 5.2, def: 5.0, dex: 5.0 },
+  racing: { name: 'Racing Fitness', energy: 12420, str: 5.0, spd: 5.4, def: 4.8, dex: 5.2 },
+  complete: { name: 'Complete Cardio', energy: 18000, str: 5.5, spd: 5.8, def: 5.5, dex: 5.2 },
+  legs: { name: 'Legs, Bums and Tums', energy: 18100, str: 5.6, spd: 5.6, def: 5.8, dex: 5.8 },
+  deepburn: { name: 'Deep Burn', energy: 24140, str: 6.0, spd: 6.0, def: 6.0, dex: 6.0 },
+  apollo: { name: 'Apollo', energy: 31260, str: 6.0, spd: 6.0, def: 6.2, dex: 6.2 },
+  gunshop: { name: 'Gun Shop', energy: 36610, str: 6.6, spd: 6.4, def: 6.2, dex: 6.2 },
+  force: { name: 'Force Training', energy: 46640, str: 6.4, spd: 6.6, def: 6.4, dex: 6.8 },
+  chachas: { name: "Cha Cha's", energy: 56520, str: 6.4, spd: 6.4, def: 6.8, dex: 7.0 },
+  atlas: { name: 'Atlas', energy: 67775, str: 7.0, spd: 6.4, def: 6.4, dex: 6.5 },
+  lastround: { name: 'Last Round', energy: 84535, str: 6.8, spd: 7.0, def: 6.5, dex: 6.5 },
+  edge: { name: 'The Edge', energy: 106305, str: 6.8, spd: 6.8, def: 7.0, dex: 7.0 },
+  georges: { name: "George's", energy: 0, str: 7.3, spd: 7.3, def: 7.3, dex: 7.3 },
+  balboas: { name: 'Balboas Gym', energy: 0, str: 0, spd: 0, def: 7.5, dex: 7.5 },
+  frontline: { name: 'Frontline Fitness', energy: 0, str: 7.5, spd: 7.5, def: 0, dex: 0 },
+  gym3000: { name: 'Gym 3000', energy: 0, str: 8.0, spd: 0, def: 0, dex: 0 },
+  isoyamas: { name: "Mr. Isoyama's", energy: 0, str: 0, def: 8.0, spd: 0, dex: 0 },
+  totalrebound: { name: 'Total Rebound', energy: 0, str: 0, spd: 8.0, def: 0, dex: 0 },
+  elites: { name: 'The Elites', energy: 0, str: 0, spd: 0, def: 0, dex: 8.0 },
+  sportsscience: { name: 'The Sports Science Lab', energy: 0, str: 9.0, spd: 9.0, def: 9.0, dex: 9.0 }
+};
+const GYM_ORDER = Object.keys(ALL_GYMS_DATA);
+
 const HEAVY_GYMS = [
   { id: 'apollo', name: 'Apollo', energy: 31260, fee: 7.5, unlocked: true, paid: true },
   { id: 'gunshop', name: 'Gun Shop', energy: 36610, fee: 10, unlocked: true, paid: true },
