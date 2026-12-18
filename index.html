@@ -722,15 +722,15 @@ const HEAVY_GYMS = [
 ];
 
 const PLAYSTYLES = [
-  {
-    id: 'baldr_def',
-    name: "Baldr's Defense-Primary",
-    tag: '100 : 80 : 72 : 72 (Safe 100:78:70:70)',
-    desc: 'Tank-Bruiser. Best for Ranked Wars & holding walls while still landing solid hits.',
-    gyms: "Mr. Isoyama's (8.0 Def), Balboas (7.5 Dex), George's (7.3 Str/Spd)",
-    pros: 'Takes near-zero damage from balanced/Str hitters; keeps 25% Dexterity so temporary debuffs do not cripple you; zero major combat weaknesses.',
-    cons: 'Slower single-turn knockouts than pure Strength builds; requires strict ratio discipline so Dexterity stays <= 79% of Defense.',
-    weights: { def: 100, dex: 80, str: 72, spd: 72 }
+    {
+    id: 'baldr_str',
+    name: "Baldr's Strength-Primary",
+    tag: '72 : 72 : 100 : 80 (Safe 70:70:100:78)',
+    desc: 'Heavy Hitter. Best for fast, high-damage knockouts and punching through armored targets.',
+    gyms: "Gym 3000 (8.0 Str), Frontline Fitness (7.5 Spd), George's (7.3 Def/Dex)",
+    pros: 'Highest raw damage output and accuracy among Baldr builds; ends fights in fewer turns.',
+    cons: 'Takes heavier incoming damage than Defense/Dexterity mains; relies on winning fast or using Smoke/Tear Gas.',
+    weights: { def: 72, dex: 72, str: 100, spd: 80 }
   },
   {
     id: 'baldr_dex',
@@ -743,14 +743,14 @@ const PLAYSTYLES = [
     weights: { def: 80, dex: 100, str: 72, spd: 72 }
   },
   {
-    id: 'baldr_str',
-    name: "Baldr's Strength-Primary",
-    tag: '72 : 72 : 100 : 80 (Safe 70:70:100:78)',
-    desc: 'Heavy Hitter. Best for fast, high-damage knockouts and punching through armored targets.',
-    gyms: "Gym 3000 (8.0 Str), Frontline Fitness (7.5 Spd), George's (7.3 Def/Dex)",
-    pros: 'Highest raw damage output and accuracy among Baldr builds; ends fights in fewer turns.',
-    cons: 'Takes heavier incoming damage than Defense/Dexterity mains; relies on winning fast or using Smoke/Tear Gas.',
-    weights: { def: 72, dex: 72, str: 100, spd: 80 }
+    id: 'baldr_def',
+    name: "Baldr's Defense-Primary",
+    tag: '100 : 80 : 72 : 72 (Safe 100:78:70:70)',
+    desc: 'Tank-Bruiser. Best for Ranked Wars & holding walls while still landing solid hits.',
+    gyms: "Mr. Isoyama's (8.0 Def), Balboas (7.5 Dex), George's (7.3 Str/Spd)",
+    pros: 'Takes near-zero damage from balanced/Str hitters; keeps 25% Dexterity so temporary debuffs do not cripple you; zero major combat weaknesses.',
+    cons: 'Slower single-turn knockouts than pure Strength builds; requires strict ratio discipline so Dexterity stays <= 79% of Defense.',
+    weights: { def: 100, dex: 80, str: 72, spd: 72 }
   },
   {
     id: 'hanks_def',
