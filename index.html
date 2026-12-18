@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Torn City Build Blueprint Generator — by T-Chap [4279727]</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --blue: #2563eb;
+    --blue-dark: #1e3a8a;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --violet: #8b5cf6;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --red-ink: #991b1b;
+    --green-bg: #f0fdf4;
+    --green-border: #bbf7d0;
+    --green-ink: #166534;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    padding: 20px;
+  }
+  .app-shell { max-width: 1080px; margin: 0 auto; }
+
+  .top-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #334155;
+  }
+  .top-banner h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .top-banner p { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
+  .donate-box {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    color: #713f12;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .donate-btn {
+    background: #ca8a04;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .donate-btn:hover { background: #a16207; }
+
+  .controls-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  }
+  .sec-bar {
+    background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #334155;
+  }
+  .sec-bar.teal { background: linear-gradient(90deg, #0f172a 0%, #0f766e 100%); }
+  .sec-bar.indigo { background: linear-gradient(90deg, #0f172a 0%, #4338ca 100%); }
+  .sec-body { padding: 16px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+
+  label.field { display: flex; flex-direction: column; font-size: 12px; font-weight: 600; color: #334155; gap: 4px; }
+  input[type="text"], input[type="number"], input[type="password"], select {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 13px;
+    color: var(--ink);
+    background: #fff;
+  }
+  input:focus, select:focus { outline: 2px solid #93c5fd; border-color: var(--blue); }
+
+  .api-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .api-row input { flex: 1; min-width: 220px; }
+  .privacy-note {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  .btn {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-dark { background: #0f172a; color: #fff; }
+  .btn-dark:hover { background: #1e293b; }
+  .btn-emerald { background: #059669; color: #fff; }
+  .btn-emerald:hover { background: #047857; }
+  .btn-outline { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+  .btn-outline:hover { background: #f8fafc; }
+
+  .toggle-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+  .chk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .gym-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .gym-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: #f8fafc;
+    font-size: 12px;
+  }
+  .gym-item strong { display: block; color: var(--ink); margin-bottom: 4px; }
+  .gym-item .checks { display: flex; gap: 10px; color: var(--muted); }
+
+  .style-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 9px; margin-bottom: 12px; }
+  .style-card {
+    border: 2px solid var(--border);
+    border-radius: 9px;
+    padding: 10px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s;
+  }
+  .style-card.active { border-color: var(--blue); background: #eff6ff; }
+  .style-card h4 { font-size: 13px; color: var(--ink); margin-bottom: 3px; }
+  .style-card .ratio-tag { font-size: 11px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+  .style-card p { font-size: 11.5px; color: var(--muted); }
+
+  .book-drawer-toggle {
+    width: 100%;
+    text-align: left;
+    background: linear-gradient(90deg, #0f172a 0%, #6d28d9 100%);
+    color: #fff;
+    border: none;
+    padding: 11px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .badge-count {
+    background: #fef08a;
+    color: #713f12;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .book-drawer-body { display: none; padding: 14px 16px; background: #faf5ff; }
+  .book-drawer-body.open { display: block; }
+  .book-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 8px; }
+  .book-opt {
+    background: #fff;
+    border: 1px solid #e9d5ff;
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .book-opt span strong { display: block; color: var(--ink); }
+  .book-opt span small { color: var(--muted); }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .advisor-banner {
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 13px;
+  }
+  .advisor-banner strong { color: #1e3a8a; }
+
+  .blueprint-page {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+  .hero-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .avatar-frame {
+    width: 76px;
+    height: 76px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    background: #1e293b;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 20px;
+    color: #93c5fd;
+  }
+  .avatar-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 3px;
+  }
+  .hero-title { font-size: 21px; font-weight: 800; line-height: 1.15; margin-bottom: 6px; }
+  .hero-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 5px;
+  }
+  .hero-sub { font-size: 11.5px; color: #dbeafe; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi-card {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .kpi-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: #1e40af; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 17px; font-weight: 800; color: #0f172a; margin: 2px 0; }
+  .kpi-sub { font-size: 10.5px; color: #475569; }
+
+  .upper-split {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .bp-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fff;
+  }
+  .bp-card h3 {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #1e3a8a;
+    margin-bottom: 9px;
+  }
+  .stat-bar-row { margin-bottom: 8px; }
+  .stat-bar-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; }
+  .bar-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .rule-list { padding-left: 16px; font-size: 11.5px; color: #334155; }
+  .rule-list li { margin-bottom: 5px; }
+
+  .sec-heading {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    border-left: 4px solid var(--blue);
+    padding-left: 9px;
+    margin: 12px 0 9px;
+  }
+  .phase-box {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 9px;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+    background: #ffffff;
+  }
+  .phase-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .phase-top h4 { font-size: 13px; font-weight: 800; color: #0f172a; }
+  .phase-badge {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .phase-box ul { padding-left: 16px; font-size: 11.5px; color: #334155; }
+  .phase-box li { margin-bottom: 4px; }
+
+  table.bp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-bottom: 12px;
+  }
+  table.bp-table th {
+    background: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 7px 9px;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  table.bp-table td { padding: 7px 9px; border-bottom: 1px solid var(--border); }
+  table.bp-table tr:nth-child(even) td { background: #f8fafc; }
+
+  .warn-box {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    color: var(--red-ink);
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 11.5px;
+    margin-bottom: 14px;
+  }
+  .green-box {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--green-ink);
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 11.5px;
+    margin-top: 10px;
+  }
+  .bp-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #64748b;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    margin-top: 12px;
+  }
+
+  @media print {
+    @page { size: letter; margin: 0.38in; }
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .no-print { display: none !important; }
+    .app-shell { max-width: 100% !important; }
+    .blueprint-page {
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .page-break { page-break-before: always; break-before: page; padding-top: 4px !important; }
+    .phase-box, .bp-card, .warn-box, .green-box, table.bp-table tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <div class="top-banner no-print">
+    <div>
+      <h1>Torn City Build Blueprint Generator</h1>
+      <p>Custom Specialist Gym Roadmap, Ratio Calculator &amp; Book Planner — Created by T-Chap [4279727]</p>
+    </div>
+    <button class="btn btn-primary" onclick="window.print()">Export Blueprint PDF</button>
+  </div>
+
+  <div class="donate-box no-print">
+    <div id="donateText">
+      <strong>Support This Tool:</strong> Found this planner helpful? Send a Xanax or tip to <strong>T-Chap [4279727]</strong> to support ongoing updates!
+    </div>
+    <a class="donate-btn" href="https://www.torn.com/profiles.php?XID=4279727" target="_blank" rel="noopener">Tip T-Chap [4279727] in Torn</a>
+  </div>
+
+  <div class="controls-wrap no-print">
+    <div class="sec-bar">
+      <span>1. TORN LIMITED API KEY AUTO-IMPORT (OPTIONAL)</span>
+      <span style="font-size:11px;opacity:.85;">100% Client-Side</span>
+    </div>
+    <div class="sec-body">
+      <div class="api-row">
+        <input type="password" id="apiKeyInput" placeholder="Paste Limited Access Torn API Key..." />
+        <button class="btn btn-primary" onclick="importFromTornAPI()">Auto-Fill My Stats &amp; Books</button>
+        <span id="apiStatus" style="font-size:12px;font-weight:600;color:#475569;"></span>
+      </div>
+      <div class="privacy-note">
+        <strong>Security &amp; Privacy Guarantee:</strong> Your API key runs <strong>100% locally inside your browser</strong>, connects only to official <code>https://torn.com</code>, requires only a <strong>Limited Access</strong> key, and is never saved to storage or transmitted to any third-party server.
+      </div>
+    </div>
+
+    <div class="sec-bar teal">
+      <span>2. PLAYER PROFILE, CURRENT STATS &amp; DAILY ENERGY</span>
+    </div>
+    <div class="sec-body">
+      <div class="grid-4" style="margin-bottom:10px;">
+        <label class="field">Player Name
+          <input type="text" id="playerName" value="T-Chap" oninput="updateAll()" />
+        </label>
+        <label class="field">Player ID
+          <input type="text" id="playerId" value="4279727" oninput="updateAll()" />
+        </label>
+        <label class="field">Upload Avatar (Optional)
+          <input type="file" id="avatarUpload" accept="image/*" onchange="handleAvatarFile(event)" />
+        </label>
+        <label class="field">Xanax Per Day
+          <select id="xanaxPerDay" onchange="updateAll()">
+            <option value="3" selected>3x Xanax / day (750 E)</option>
+            <option value="2">2x Xanax / day (500 E)</option>
+            <option value="1">1x Xanax / day (250 E)</option>
+            <option value="0">0x Xanax / day (0 E)</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid-4">
+        <label class="field">Current Strength
+          <input type="number" id="statStr" value="256036" min="0" oninput="updateAll()" />
+        </label>
+        <label class="field">Current Defense
+          <input type="number" id="statDef" value="257453" min="0" oninput="updateAll()" />
+        </label>
+        <label class="field">Current Speed
+          <input type="number" id="statSpd" value="254584" min="0" oninput="updateAll()" />
+        </label>
+        <label class="field">Current Dexterity
+          <input type="number" id="statDex" value="259258" min="0" oninput="updateAll()" />
+        </label>
+      </div>
+      <div class="toggle-row">
+        <label class="chk-pill">
+          <input type="checkbox" id="isDonator" checked onchange="updateAll()" />
+          Donator / Subscriber (150 Max E, 150 Refill, 5 E/10 min)
+        </label>
+        <label class="chk-pill">
+          <input type="checkbox" id="useRefill" checked onchange="updateAll()" />
+          Daily 25-Point Energy Refill
+        </label>
+        <label class="chk-pill">
+          <input type="checkbox" id="biWeeklyWar" checked onchange="updateAll()" />
+          Bi-Weekly Ranked Wars (Adds war rules &amp; ~15% energy buffer)
+        </label>
+      </div>
+    </div>
+
+    <div class="sec-bar indigo">
+      <span>3. HEAVY-WEIGHT GYMS, COMPANY PERKS &amp; FACTION STEADFAST</span>
+    </div>
+    <div class="sec-body">
+      <div class="grid-3">
+        <label class="field">Current Active Training Gym
+          <select id="activeGym" onchange="updateAll()">
+            <option value="apollo">Apollo (Str 6.0 / Spd 6.0 / Def 6.2 / Dex 6.2)</option>
+            <option value="gunshop" selected>Gun Shop (Str 6.6 / Spd 6.4 / Def 6.2 / Dex 6.2)</option>
+            <option value="force">Force Training (Str 6.4 / Spd 6.6 / Def 6.4 / Dex 6.8)</option>
+            <option value="chachas">Cha Cha's (Str 6.4 / Spd 6.4 / Def 6.8 / Dex 7.0)</option>
+            <option value="atlas">Atlas (Str 7.0 / Spd 6.4 / Def 6.4 / Dex 6.5)</option>
+            <option value="lastround">Last Round (Str 6.8 / Spd 7.0 / Def 6.5 / Dex 6.5)</option>
+            <option value="edge">The Edge (Str 6.8 / Spd 6.8 / Def 7.0 / Dex 7.0)</option>
+            <option value="georges">George's (7.3 All Stats)</option>
+            <option value="balboas">Balboas Specialist (7.5 Def / 7.5 Dex)</option>
+            <option value="frontline">Frontline Specialist (7.5 Str / 7.5 Spd)</option>
+          </select>
+        </label>
+        <label class="field">Next Unbought Gym % Progress
+          <input type="number" id="nextGymPct" value="13" min="0" max="100" oninput="updateAll()" />
+        </label>
+        <label class="field">Company / Job Path
+          <select id="companyPerk" onchange="updateAll()">
+            <option value="none">Other / No Gym XP Perk</option>
+            <option value="music">3★+ Music Store (+30% Gym XP Unlock Speed)</option>
+            <option value="edu_music" selected>Education → Principal (-10% Edu) then 8★ Music Store</option>
+            <option value="fitness">10★ Fitness Center (+3% Raw Gym Gains)</option>
+            <option value="strip">7★+ Ladies/Gents Strip Club (+10% Def/Dex Gains)</option>
+            <option value="an">10★ Adult Novelties (2x eDVD Happy Jump up to 800k)</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <label class="field">Avg Faction Steadfast Gym Bonus (%)
+          <input type="number" id="steadfastPct" value="10" min="0" max="30" oninput="updateAll()" />
+        </label>
+        <label class="field">Current Cash on Hand ($ Millions)
+          <input type="number" id="cashMillions" value="50" min="0" oninput="updateAll()" />
+        </label>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:#334155;margin-top:12px;">
+        Heavy-Weight Gyms Status (Check <em>Unlocked</em> if bar is 100%, and <em>Paid</em> if fee was purchased):
+      </div>
+      <div class="gym-grid" id="gymChecklist"></div>
+    </div>
+
+    <div class="sec-bar">
+      <span>4. CHOOSE PLAYSTYLE &amp; TARGET STAT RATIO</span>
+    </div>
+    <div class="sec-body">
+      <div class="style-cards" id="styleCards"></div>
+      <div class="grid-4">
+        <label class="field">Defense Ratio Weight
+          <input type="number" id="rDef" value="100" min="0" max="100" oninput="setCustomStyle()" />
+        </label>
+        <label class="field">Dexterity Ratio Weight
+          <input type="number" id="rDex" value="80" min="0" max="100" oninput="setCustomStyle()" />
+        </label>
+        <label class="field">Strength Ratio Weight
+          <input type="number" id="rStr" value="72" min="0" max="100" oninput="setCustomStyle()" />
+        </label>
+        <label class="field">Speed Ratio Weight
+          <input type="number" id="rSpd" value="72" min="0" max="100" oninput="setCustomStyle()" />
+        </label>
+      </div>
+    </div>
+
+    <button type="button" class="book-drawer-toggle" onclick="toggleBookDrawer()">
+      <span>5. OWNED BOOKS LIBRARY (CLICK TO EXPAND / SELECT BOOKS)</span>
+      <span><span class="badge-count" id="bookCountBadge">4 Books Selected</span> &nbsp;▼</span>
+    </button>
+    <div class="book-drawer-body" id="bookDrawerBody">
+      <div class="book-grid" id="bookGrid"></div>
+    </div>
+
+    <div class="action-bar">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-primary" onclick="window.print()">Export Blueprint PDF</button>
+        <button class="btn btn-emerald" onclick="copyDiscordSummary()">Copy Discord Summary</button>
+        <button class="btn btn-outline" onclick="copyBuildCode()">Copy Shareable Build Code</button>
+        <button class="btn btn-outline" onclick="importBuildCode()">Load Build Code</button>
+      </div>
+      <span id="toastMsg" style="font-size:12px;font-weight:700;color:#059669;"></span>
+    </div>
+  </div>
+
+  <div class="advisor-banner no-print" id="liveAdvisor"></div>
+  <div id="blueprintOutput"></div>
+
+</div>
+<script>
+const HEAVY_GYMS = [
+  { id: 'apollo', name: 'Apollo', energy: 31260, fee: 7.5, unlocked: true, paid: true },
+  { id: 'gunshop', name: 'Gun Shop', energy: 36610, fee: 10, unlocked: true, paid: true },
+  { id: 'force', name: 'Force Training', energy: 46640, fee: 15, unlocked: false, paid: false },
+  { id: 'chachas', name: "Cha Cha's", energy: 56520, fee: 20, unlocked: false, paid: false },
+  { id: 'atlas', name: 'Atlas', energy: 67775, fee: 30, unlocked: false, paid: false },
+  { id: 'lastround', name: 'Last Round', energy: 84535, fee: 50, unlocked: false, paid: false },
+  { id: 'edge', name: 'The Edge', energy: 106305, fee: 75, unlocked: false, paid: false },
+  { id: 'georges', name: "George's", energy: 0, fee: 100, unlocked: false, paid: false }
+];
+
+const PLAYSTYLES = [
+  {
+    id: 'baldr_def',
+    name: "Baldr's Defense-Primary",
+    tag: '100 : 80 : 72 : 72 (Safe 100:78:70:70)',
+    desc: 'Tank-Bruiser. Uses Isoyama (8.0 Def), Balboas (7.5 Dex), & George (7.3 Str/Spd). Zero combat weaknesses.',
+    weights: { def: 100, dex: 80, str: 72, spd: 72 }
+  },
+  {
+    id: 'baldr_dex',
+    name: "Baldr's Dexterity-Primary",
+    tag: '80 : 100 : 72 : 72 (Safe 78:100:70:70)',
+    desc: 'Dodge-Bruiser. Uses The Elites (8.0 Dex), Balboas (7.5 Def), & George (7.3 Str/Spd). High evade rate.',
+    weights: { def: 80, dex: 100, str: 72, spd: 72 }
+  },
+  {
+    id: 'baldr_str',
+    name: "Baldr's Strength-Primary",
+    tag: '72 : 72 : 100 : 80 (Safe 70:70:100:78)',
+    desc: 'Heavy Hitter. Uses Gym 3000 (8.0 Str), Frontline (7.5 Spd), & George (7.3 Def/Dex). Fast knockouts.',
+    weights: { def: 72, dex: 72, str: 100, spd: 80 }
+  },
+  {
+    id: 'hanks_def',
+    name: "Hank's Dual-Specialist",
+    tag: '100 : 12 : 80 : 80 (Dumps Dex <10%)',
+    desc: 'Max gym dots via Isoyama (8.0 Def) + Frontline (7.5 Str/Spd). Skips Balboas; vulnerable to temp debuffs.',
+    weights: { def: 100, dex: 12, str: 80, spd: 80 }
+  },
+  {
+    id: 'balanced',
+    name: 'Balanced All-Rounder',
+    tag: '100 : 100 : 100 : 100 (George 7.3)',
+    desc: 'Equal stats across all 4 categories. Simple to maintain, but misses 7.5–8.0 Specialist Gym multipliers.',
+    weights: { def: 100, dex: 100, str: 100, spd: 100 }
+  }
+];
+
+const BOOKS_DB = [
+  { id: 'self_def', name: 'Self Defense In The Workplace', effect: '+30% Defense gym gains (31d)', timing: 'Use at 50M+ Defense inside Mr. Isoyama\'s (8.0 Def) with max Sports Science & FHCs.', checked: true },
+  { id: 'memories', name: 'Memories And Mammaries', effect: 'Repeats last used book (31d)', timing: 'Read immediately on Day 31 after your best +30% gym book for 62 consecutive days.', checked: true },
+  { id: 'face_handsome', name: 'Keeping Your Face Handsome', effect: '+5% Defense up to 10M cap', timing: 'Hold until base Defense hits 200,000,000 (or reaches 200M by Day 31) for full +10M.', checked: true },
+  { id: 'fight_asshole', name: 'Fight Like An Asshole', effect: '+25% passive all stats (31d)', timing: 'Save for Elimination, Territory Wars, or high-stakes Ranked War months.', checked: true },
+  { id: 'gym_grunting', name: 'Gym Grunting', effect: '+30% Strength gym gains (31d)', timing: 'Use at 50M+ Strength inside Gym 3000 (8.0) or George\'s (7.3) during Str catch-up.', checked: false },
+  { id: 'speed_3', name: 'Speed 3', effect: '+30% Speed gym gains (31d)', timing: 'Use at 50M+ Speed inside Total Rebound (8.0) or George\'s (7.3) during Spd catch-up.', checked: false },
+  { id: 'limbo_101', name: 'Limbo Lovers 101', effect: '+30% Dexterity gym gains (31d)', timing: 'Use at 50M+ Dexterity inside The Elites (8.0) or Balboas (7.5).', checked: false },
+  { id: 'get_hard', name: 'Get Hard Or Go Home', effect: '+20% all gym gains (31d)', timing: 'Use at 50M+ stats across your active specialist rotation with stocked FHCs.', checked: false },
+  { id: 'brawn_brains', name: 'Brawn Over Brains', effect: '+5% Strength up to 10M cap', timing: 'Hold until base Strength reaches 200,000,000 to capture the full 10M cap.', checked: false },
+  { id: 'time_mind', name: 'Time Is In The Mind', effect: '+5% Speed up to 10M cap', timing: 'Hold until base Speed reaches 200,000,000 to capture the full 10M cap.', checked: false },
+  { id: 'job_hands', name: 'A Job For Your Hands', effect: '+5% Dexterity up to 10M cap', timing: 'Hold until base Dexterity reaches 200,000,000 to capture the full 10M cap.', checked: false },
+  { id: 'ugly_energy', name: 'Ugly Energy', effect: '+100 max & refill energy (31d)', timing: 'Pair with daily refills + cans/FHCs during a major specialist gym push.', checked: false },
+  { id: 'higher_daddy', name: 'Higher Daddy, Higher!', effect: '+20% natural energy regen (31d)', timing: 'Use during an active energy-training month when natural regen never caps.', checked: false },
+  { id: 'mind_matter', name: 'Mind Over Matter', effect: '+100% passive Strength (31d)', timing: 'Save for major Ranked War or Elimination weeks to punch through heavy armor.', checked: false },
+  { id: 'no_shame', name: 'No Shame No Pain', effect: '+100% passive Defense (31d)', timing: 'Save for major Ranked War or Territory Wall defense weeks.', checked: false },
+  { id: 'run_wind', name: 'Run Like The Wind', effect: '+100% passive Speed (31d)', timing: 'Save for warring against high-Dexterity evasion targets.', checked: false },
+  { id: 'weaseling', name: 'Weaseling Out Of Trouble', effect: '+100% passive Dexterity (31d)', timing: 'Save for major Ranked Wars to dodge incoming attacks.', checked: false }
+];
+
+let avatarDataUrl = '';
+let activeStyleId = 'baldr_def';
+
+function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
+
+function showToast(msg) {
+  const el = document.getElementById('toastMsg');
+  el.textContent = msg;
+  setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 3500);
+}
+
+function toggleBookDrawer() {
+  document.getElementById('bookDrawerBody').classList.toggle('open');
+}
+
+function handleAvatarFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    avatarDataUrl = ev.target.result;
+    updateAll();
+  };
+  reader.readAsDataURL(file);
+}
+
+function convertImgUrlToDataUrl(url) {
+  return new Promise((resolve) => {
+    if (!url) return resolve('');
+    const img = new Image();
+    img.crossOrigin = 'Anonymous';
+    img.onload = function() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth || 120;
+        canvas.height = img.naturalHeight || 120;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+        resolve(canvas.toDataURL('image/png'));
+      } catch (err) {
+        resolve(url);
+      }
+    };
+    img.onerror = function() { resolve(url); };
+    img.src = url;
+  });
+}
+
+async function importFromTornAPI() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  const status = document.getElementById('apiStatus');
+  if (!key) {
+    status.textContent = 'Please paste a Limited Access API key first.';
+    status.style.color = '#b91c1c';
+    return;
+  }
+  status.textContent = 'Connecting to https://torn.com...';
+  status.style.color = '#1d4ed8';
+  try {
+    const res = await fetch(`https://torn.com{encodeURIComponent(key)}`);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.error || 'API Error');
+
+    if (data.name) document.getElementById('playerName').value = data.name;
+    if (data.player_id) document.getElementById('playerId').value = data.player_id;
+    if (data.strength !== undefined) document.getElementById('statStr').value = Math.round(data.strength);
+    if (data.defense !== undefined) document.getElementById('statDef').value = Math.round(data.defense);
+    if (data.speed !== undefined) document.getElementById('statSpd').value = Math.round(data.speed);
+    if (data.dexterity !== undefined) document.getElementById('statDex').value = Math.round(data.dexterity);
+
+    const maxE = data.energy && data.energy.maximum ? data.energy.maximum : 150;
+    document.getElementById('isDonator').checked = maxE >= 150 || Boolean(data.donator);
+
+    if (data.profile_image) {
+      avatarDataUrl = await convertImgUrlToDataUrl(data.profile_image);
+    }
+
+    if (Array.isArray(data.inventory)) {
+      const invNames = data.inventory.map(i => (i.name || '').toLowerCase());
+      BOOKS_DB.forEach(b => {
+        b.checked = invNames.some(n => n.includes(b.name.toLowerCase()));
+      });
+      renderBooks();
+    }
+
+    status.textContent = `Imported ${data.name || 'Player'} successfully! (API key not saved)`;
+    status.style.color = '#059669';
+    updateAll();
+  } catch (err) {
+    status.textContent = `Could not import: ${err.message}. Verify key has Limited Access.`;
+    status.style.color = '#b91c1c';
+  }
+}
+
+function renderGyms() {
+  const wrap = document.getElementById('gymChecklist');
+  wrap.innerHTML = HEAVY_GYMS.map((g, idx) => `
+    <div class="gym-item">
+      <strong>${g.name} ($${g.fee}M)</strong>
+      <div class="checks">
+        <label><input type="checkbox" ${g.unlocked ? 'checked' : ''} onchange="toggleGym(${idx}, 'unlocked', this.checked)" /> Unlocked</label>
+        <label><input type="checkbox" ${g.paid ? 'checked' : ''} onchange="toggleGym(${idx}, 'paid', this.checked)" /> Paid</label>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleGym(idx, field, val) {
+  HEAVY_GYMS[idx][field] = val;
+  if (field === 'paid' && val) HEAVY_GYMS[idx].unlocked = true;
+  if (field === 'unlocked' && !val) HEAVY_GYMS[idx].paid = false;
+  renderGyms();
+  updateAll();
+}
+
+function renderStyles() {
+  const wrap = document.getElementById('styleCards');
+  wrap.innerHTML = PLAYSTYLES.map(s => `
+    <div class="style-card ${activeStyleId === s.id ? 'active' : ''}" onclick="selectStyle('${s.id}')">
+      <h4>${s.name}</h4>
+      <div class="ratio-tag">${s.tag}</div>
+      <p>${s.desc}</p>
+    </div>
+  `).join('');
+}
+
+function selectStyle(id) {
+  activeStyleId = id;
+  const st = PLAYSTYLES.find(s => s.id === id);
+  if (st) {
+    document.getElementById('rDef').value = st.weights.def;
+    document.getElementById('rDex').value = st.weights.dex;
+    document.getElementById('rStr').value = st.weights.str;
+    document.getElementById('rSpd').value = st.weights.spd;
+  }
+  renderStyles();
+  updateAll();
+}
+
+function setCustomStyle() {
+  activeStyleId = 'custom';
+  renderStyles();
+  updateAll();
+}
+
+function renderBooks() {
+  const grid = document.getElementById('bookGrid');
+  grid.innerHTML = BOOKS_DB.map((b, idx) => `
+    <label class="book-opt">
+      <input type="checkbox" ${b.checked ? 'checked' : ''} onchange="toggleBook(${idx}, this.checked)" />
+      <span>
+        <strong>${b.name}</strong>
+        <small>${b.effect}</small>
+      </span>
+    </label>
+  `).join('');
+  const count = BOOKS_DB.filter(b => b.checked).length;
+  document.getElementById('bookCountBadge').textContent = `${count} Book${count === 1 ? '' : 's'} Selected`;
+}
+
+function toggleBook(idx, val) {
+  BOOKS_DB[idx].checked = val;
+  renderBooks();
+  updateAll();
+}
+
+function getBuildState() {
+  const name = document.getElementById('playerName').value.trim() || 'Player';
+  const id = document.getElementById('playerId').value.trim() || '000000';
+  const str = Number(document.getElementById('statStr').value) || 0;
+  const def = Number(document.getElementById('statDef').value) || 0;
+  const spd = Number(document.getElementById('statSpd').value) || 0;
+  const dex = Number(document.getElementById('statDex').value) || 0;
+  const total = str + def + spd + dex;
+
+  const isDonator = document.getElementById('isDonator').checked;
+  const xanax = Number(document.getElementById('xanaxPerDay').value) || 0;
+  const useRefill = document.getElementById('useRefill').checked;
+  const biWeeklyWar = document.getElementById('biWeeklyWar').checked;
+  const activeGym = document.getElementById('activeGym').value;
+  const nextGymPct = Math.min(100, Math.max(0, Number(document.getElementById('nextGymPct').value) || 0));
+  const companyPerk = document.getElementById('companyPerk').value;
+  const steadfastPct = Number(document.getElementById('steadfastPct').value) || 0;
+  const cashMillions = Number(document.getElementById('cashMillions').value) || 0;
+
+  const rDef = Number(document.getElementById('rDef').value) || 0;
+  const rDex = Number(document.getElementById('rDex').value) || 0;
+  const rStr = Number(document.getElementById('rStr').value) || 0;
+  const rSpd = Number(document.getElementById('rSpd').value) || 0;
+  const rSum = (rDef + rDex + rStr + rSpd) || 1;
+
+  const natE = isDonator ? 650 : 430;
+  const refillE = useRefill ? (isDonator ? 150 : 100) : 0;
+  const dailyE = (xanax * 250) + refillE + natE;
+
+  const activeIdx = HEAVY_GYMS.findIndex(g => g.id === activeGym);
+  const chachaIdx = HEAVY_GYMS.findIndex(g => g.id === 'chachas');
+  let energyToChacha = 0;
+  if (activeIdx >= 0 && activeIdx < chachaIdx) {
+    const remFirst = HEAVY_GYMS[activeIdx].energy * ((100 - nextGymPct) / 100);
+    energyToChacha += remFirst;
+    for (let i = activeIdx + 1; i < chachaIdx; i++) {
+      energyToChacha += HEAVY_GYMS[i].energy;
+    }
+  }
+
+  let xpMult = 1 + (steadfastPct / 100);
+  if (companyPerk === 'music') xpMult += 0.30;
+  if (companyPerk === 'edu_music') xpMult += 0.15;
+
+  const warFactor = biWeeklyWar ? 1.15 : 1.0;
+  const estDaysChacha = energyToChacha > 0 ? Math.round((energyToChacha / (dailyE * xpMult)) * warFactor) : 0;
+
+  const skippedSavings = HEAVY_GYMS
+    .filter(g => g.unlocked && !g.paid && g.id !== 'georges')
+    .reduce((acc, g) => acc + g.fee, 0);
+
+  const selectedBooks = BOOKS_DB.filter(b => b.checked);
+  const styleObj = PLAYSTYLES.find(s => s.id === activeStyleId);
+
+  return {
+    name, id, str, def, spd, dex, total,
+    isDonator, xanax, useRefill, biWeeklyWar, activeGym, nextGymPct,
+    companyPerk, steadfastPct, cashMillions,
+    rDef, rDex, rStr, rSpd, rSum,
+    dailyE, natE, refillE, energyToChacha, estDaysChacha,
+    skippedSavings, selectedBooks,
+    styleName: styleObj ? styleObj.name : 'Custom Build Ratio'
+  };
+}
+
+function getTrainNextAdvice(st) {
+  const stats = [
+    { key: 'def', label: 'Defense', val: st.def, w: st.rDef },
+    { key: 'dex', label: 'Dexterity', val: st.dex, w: st.rDex },
+    { key: 'str', label: 'Strength', val: st.str, w: st.rStr },
+    { key: 'spd', label: 'Speed', val: st.spd, w: st.rSpd }
+  ].filter(x => x.w > 0);
+
+  const maxRatio = Math.max(...stats.map(x => x.val / x.w));
+  stats.forEach(x => { x.targetNow = maxRatio * x.w; x.deficit = x.targetNow - x.val; });
+  stats.sort((a, b) => b.deficit - a.deficit);
+  const pick = stats[0];
+
+  const pairDefDex = st.def + st.dex;
+  const pairStrSpd = st.str + st.spd;
+  const balboasReq = pairStrSpd * 1.25;
+  const balboasOk = pairDefDex >= balboasReq;
+
+  const sortedDesc = [...stats].sort((a, b) => b.val - a.val);
+  const top1 = sortedDesc[0];
+  const top2 = sortedDesc[1] || { val: 0, label: '2nd' };
+  const isoReq = top2.val * 1.25;
+  const isoOk = top1.val >= isoReq;
+
+  return { pick, balboasOk, pairDefDex, balboasReq, isoOk, top1, top2, isoReq };
+}
+function updateAll() {
+  const st = getBuildState();
+  const adv = getTrainNextAdvice(st);
+  const futureSkips = HEAVY_GYMS
+    .filter(g => !g.paid && (g.id === 'force' || g.id === 'chachas' || g.id === 'atlas' || g.id === 'lastround' || g.id === 'edge'))
+    .reduce((acc, g) => acc + g.fee, 0);
+  const totalSaved = st.skippedSavings + futureSkips;
+  const savingsLead = totalSaved > 0 ? `This plan saves you <strong>$${totalSaved}M</strong> in skipped gym fees! ` : '';
+  document.getElementById('donateText').innerHTML =
+    `<strong>Support This Tool:</strong> ${savingsLead}Found this planner helpful? Send a Xanax or tip to <strong>T-Chap [4279727]</strong> to support ongoing updates!`;
+
+  document.getElementById('liveAdvisor').innerHTML = `
+    <strong>LIVE TRAIN NEXT ADVISOR:</strong> Train <strong>${adv.pick.label}</strong> right now
+    ${adv.pick.deficit > 100 ? `(needs <strong>+${fmt(adv.pick.deficit)}</strong> to sync with your ${st.rDef}:${st.rDex}:${st.rStr}:${st.rSpd} ratio)` : '(all stats aligned!)'}.<br>
+    <strong>Specialist Guardrails:</strong>
+    Balboas (Def+Dex &ge; 1.25&times; Str+Spd): <strong>${adv.balboasOk ? 'QUALIFIED (+' + fmt(adv.pairDefDex - adv.balboasReq) + ' buffer)' : 'Need +' + fmt(adv.balboasReq - adv.pairDefDex)}</strong> &middot;
+    8.0 Gym (${adv.top1.label} &ge; 1.25&times; ${adv.top2.label}): <strong>${adv.isoOk ? 'QUALIFIED (+' + fmt(adv.top1.val - adv.isoReq) + ' buffer)' : 'Need +' + fmt(adv.isoReq - adv.top1.val)}</strong>
+    ${st.skippedSavings > 0 ? ` &middot; <strong>Saved $${st.skippedSavings}M</strong> in skipped fees!` : ''}
+  `;
+
+  const pctDef = ((st.rDef / st.rSum) * 100).toFixed(2);
+  const pctDex = ((st.rDex / st.rSum) * 100).toFixed(2);
+  const pctStr = ((st.rStr / st.rSum) * 100).toFixed(2);
+  const pctSpd = ((st.rSpd / st.rSum) * 100).toFixed(2);
+
+  const initials = st.name.slice(0, 2).toUpperCase();
+  const avatarHtml = avatarDataUrl ? `<img src="${avatarDataUrl}" alt="${st.name}" />` : `<span>${initials}</span>`;
+  const isDefPrimary = st.rDef >= st.rDex && st.rDef >= st.rStr && st.rDef >= st.rSpd;
+  const p1Lead = isDefPrimary ? 'Defense and Dexterity' : 'your top two ratio stats';
+  const p1Freeze = isDefPrimary ? `Strength (${fmt(st.str)}) and Speed (${fmt(st.spd)})` : 'your two lower ratio stats';
+
+  const m1Def = Math.max(st.def, 650000);
+  const m1Dex = Math.max(st.dex, 550000);
+  const scale = (base) => ({
+    def: Math.round(base * (st.rDef / 100)),
+    dex: Math.round(base * (st.rDex / 100) * 0.975),
+    str: Math.round(base * (st.rStr / 100) * 0.972),
+    spd: Math.round(base * (st.rSpd / 100) * 0.972)
+  });
+  const m3 = scale(10000000), m4 = scale(50000000), m6 = scale(200000000);
+
+  const bookRows = st.selectedBooks.length > 0
+    ? st.selectedBooks.map((b, i) => `<tr><td><strong>${i + 1}. ${b.name}</strong></td><td>${b.effect}</td><td>${b.timing}</td></tr>`).join('')
+    : `<tr><td colspan="3" style="color:#64748b;">No books selected in Section 5. Expand Owned Books above to add books.</td></tr>`;
+
+  document.getElementById('blueprintOutput').innerHTML = `
+    <div class="blueprint-page">
+      <div class="hero-header">
+        <div class="avatar-frame">${avatarHtml}</div>
+        <div>
+          <div class="hero-eyebrow">TORN CITY CUSTOM END-GAME BUILD BLUEPRINT</div>
+          <div class="hero-title">${st.styleName} Pro Guide</div>
+          <div class="hero-pill">Player: ${st.name} [${st.id}] &nbsp;&middot;&nbsp; Build: ${st.rDef} : ${st.rDex} : ${st.rStr} : ${st.rSpd}</div>
+          <div class="hero-sub">Custom roadmap from current stats (${fmt(st.total)} total) through Specialist Gyms, Books &amp; Combat</div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card"><div class="kpi-label">Starting Baseline</div><div class="kpi-val">${fmt(st.total)}</div><div class="kpi-sub">${st.isDonator ? 'Donator/Sub' : 'Standard'}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Daily Energy</div><div class="kpi-val">~${fmt(st.dailyE)} E/day</div><div class="kpi-sub">${st.xanax}x Xan + ${st.refillE} Refill + ~${st.natE} Nat</div></div>
+        <div class="kpi-card"><div class="kpi-label">To Cha Cha's</div><div class="kpi-val">${st.energyToChacha > 0 ? '~' + st.estDaysChacha + ' Days' : 'Unlocked!'}</div><div class="kpi-sub">${st.energyToChacha > 0 ? '~' + fmt(st.energyToChacha) + ' E left' : 'Ready for Specialists'}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Target End Ratio</div><div class="kpi-val">${st.rDef}:${st.rDex}:${st.rStr}:${st.rSpd}</div><div class="kpi-sub">${pctDef}% / ${pctDex}% / ${pctStr}% / ${pctSpd}%</div></div>
+      </div>
+      <div class="upper-split">
+        <div class="bp-card">
+          <h3>${st.name}'s Starting Stats &amp; End-Game Split</h3>
+          <div class="stat-bar-row">
+            <div class="stat-bar-top"><span>Defense (Target ${pctDef}%)</span><span>${fmt(st.def)}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pctDef}%;background:#2563eb;"></div></div>
+          </div>
+          <div class="stat-bar-row">
+            <div class="stat-bar-top"><span>Dexterity (Target ${pctDex}%)</span><span>${fmt(st.dex)}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pctDex}%;background:#10b981;"></div></div>
+          </div>
+          <div class="stat-bar-row">
+            <div class="stat-bar-top"><span>Strength (Target ${pctStr}%)</span><span>${fmt(st.str)}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pctStr}%;background:#f59e0b;"></div></div>
+          </div>
+          <div class="stat-bar-row">
+            <div class="stat-bar-top"><span>Speed (Target ${pctSpd}%)</span><span>${fmt(st.spd)}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pctSpd}%;background:#8b5cf6;"></div></div>
+          </div>
+        </div>
+
+        <div class="bp-card">
+          <h3>Core Specialist Gym Unlock Rules</h3>
+          <ul class="rule-list">
+            <li><strong>Balboas Gym ($50M):</strong> Unlocks once Cha Cha's bar hits 100% (skip Cha Cha's $20M fee). Requires <strong>(Def + Dex) &ge; 1.25 &times; (Str + Spd)</strong>.</li>
+            <li><strong>8.0 Specialist Gyms ($100M):</strong> Unlocks after George's ($100M). Requires your primary stat to be at least <strong>25% higher</strong> than your 2nd-highest stat.</li>
+            <li><strong>Gym XP Rule:</strong> Unlock bars fill strictly from <em>energy spent</em>, not which gym you train in&mdash;skip buying intermediate gyms to save cash.</li>
+            <li><strong>50M Exponential Curve:</strong> Gym gains scale exponentially up to <strong>50,000,000 per stat</strong> before turning linear.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sec-heading">Step-by-Step Training &amp; Gym Execution Plan</div>
+
+      <div class="phase-box">
+        <div class="phase-top">
+          <h4>PHASE 1: Heavy-Weight Gyms &rarr; Cha Cha's Unlock</h4>
+          <span class="phase-badge">${st.energyToChacha > 0 ? '~' + st.estDaysChacha + ' Days &middot; ~' + fmt(st.energyToChacha) + ' E' : 'Complete'}</span>
+        </div>
+        <ul>
+          <li><strong>Pivot Immediately:</strong> Train 100% into <strong>${p1Lead}</strong> while pausing ${p1Freeze}. Happy jumping is no longer optimal on 3x Xanax unless in a 10&#9733; Adult Novelties (up to 800k/stat).</li>
+          <li><strong>Skip Membership Fees:</strong> Do <strong>NOT</strong> pay for Force Training ($15M) or Cha Cha's ($20M) once unlocked&mdash;save <strong>$35,000,000</strong> and unlock Balboas/Frontline directly.</li>
+          <li><strong>Cash Prep:</strong> Have <strong>$50,000,000</strong> ready (Current cash: $${st.cashMillions}M) to buy your first 7.5-dot Specialist Gym on Day 1.</li>
+        </ul>
+      </div>
+
+      <div class="phase-box">
+        <div class="phase-top">
+          <h4>PHASE 2: 7.5-Dot Specialist Gym &rarr; George's Unlock</h4>
+          <span class="phase-badge">7.5 Multiplier &middot; 25 E/train</span>
+        </div>
+        <ul>
+          <li><strong>Widen Primary Lead:</strong> Train in your 7.5-dot gym while keeping your primary stat at least <strong>26&ndash;28% higher</strong> than your secondary stat so your 8.0-dot gym opens with George's.</li>
+          <li><strong>Skip Late Heavy-Weights:</strong> Do <strong>NOT</strong> buy Atlas ($30M), Last Round ($50M), or The Edge ($75M)&mdash;save <strong>$155,000,000</strong> until hunting the Gold Belt merit later.</li>
+          <li><strong>Cash Prep:</strong> Set aside <strong>$200,000,000</strong> ($100M George's + $100M 8.0 Specialist Gym) before George's reaches 100%.</li>
+        </ul>
+      </div>
+
+      <div class="phase-box">
+        <div class="phase-top">
+          <h4>PHASE 3: George's &amp; End-Game 3-Gym Specialist Loop</h4>
+          <span class="phase-badge">Target ${st.rDef}:${st.rDex}:${st.rStr}:${st.rSpd}</span>
+        </div>
+        <ul>
+          <li><strong>Assign Your Gyms:</strong> Train your #1 stat in its <strong>8.0-dot Specialist Gym</strong> (50 E/train), #2 stat in <strong>Balboas/Frontline (7.5 dots)</strong> (25 E/train), and catch up 3rd/4th stats in <strong>George's (7.3 dots)</strong> (10 E/train) toward 50M.</li>
+        </ul>
+      </div>
+
+      <div class="bp-footer">
+        <span>${st.name} [${st.id}] &middot; Custom Torn City Build Blueprint</span>
+        <span>Page 1 of 2</span>
+      </div>
+    </div>
+    <div class="blueprint-page page-break">
+      <div class="sec-heading" style="margin-top:0;">Exact Stat Milestones &amp; Specialist Lock-Out Guardrails</div>
+      <table class="bp-table">
+        <thead>
+          <tr>
+            <th>Milestone Stage</th>
+            <th>Defense (${st.rDef})</th>
+            <th>Dexterity (${st.rDex})</th>
+            <th>Strength (${st.rStr})</th>
+            <th>Speed (${st.rSpd})</th>
+            <th>Key Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>0. Starting Today</strong></td><td>${fmt(st.def)}</td><td>${fmt(st.dex)}</td><td>${fmt(st.str)}</td><td>${fmt(st.spd)}</td><td>Train ${adv.pick.label} first</td></tr>
+          <tr><td><strong>1. Cha Cha's 100%</strong></td><td>~${fmt(m1Def)}</td><td>~${fmt(m1Dex)}</td><td>${fmt(st.str)}</td><td>${fmt(st.spd)}</td><td>Buy Specialist Gym ($50M)</td></tr>
+          <tr><td><strong>2. George's Unlock</strong></td><td>6,500,000</td><td>5,000,000</td><td>${fmt(st.str)}</td><td>${fmt(st.spd)}</td><td>Buy George's + 8.0 Gym ($200M)</td></tr>
+          <tr><td><strong>3. First Ratio Sync</strong></td><td>${fmt(m3.def)}</td><td>${fmt(m3.dex)}</td><td>${fmt(m3.str)}</td><td>${fmt(m3.spd)}</td><td>Maintain +27% safe buffers</td></tr>
+          <tr><td><strong>4. Book Spike Launch</strong></td><td>${fmt(m4.def)}</td><td>${fmt(m4.dex)}</td><td>${fmt(m4.str)}</td><td>${fmt(m4.spd)}</td><td>Pop 31d/62d gym book combo</td></tr>
+          <tr><td><strong>5. 10M Book Cap</strong></td><td>${fmt(m6.def)}</td><td>${fmt(m6.dex)}</td><td>${fmt(m6.str)}</td><td>${fmt(m6.spd)}</td><td>Pop +5% (up to 10M) books</td></tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>CRITICAL WARNING &mdash; Specialist Gym Lock-Out Guardrails:</strong> Torn checks specialist gym ratios on <em>every single train</em>. Never let your 2nd-highest stat exceed <strong>79% of your primary stat</strong> (locks 8.0-dot gym), and never let your lower stat pair exceed <strong>79% of your upper stat pair</strong> (locks Balboas/Frontline). Always push primary stats past target before catching up lower stats.
+      </div>
+
+      <div class="sec-heading">Phase 4: Optimal Execution Order for ${st.name}'s Owned Books</div>
+      <table class="bp-table">
+        <thead>
+          <tr><th style="width:28%;">Book Title</th><th style="width:27%;">Effect &amp; Duration</th><th>Exact Timing &amp; Execution Strategy</th></tr>
+        </thead>
+        <tbody>${bookRows}</tbody>
+      </table>
+
+      <div class="upper-split" style="margin-bottom:0;">
+        <div class="bp-card">
+          <h3>${st.biWeeklyWar ? 'Bi-Weekly Ranked War Survival Rules' : 'Ranked War & Combat Rules'}</h3>
+          <ul class="rule-list">
+            <li><strong>No Xanax in War Windows:</strong> Xanax cuts all stats by <strong>-35%</strong> while active. Stop Xanax 6&ndash;8 hrs pre-war and use <strong>Vicodin (+25% all stats)</strong> during fights.</li>
+            <li><strong>Smart Target Selection:</strong> While lower stats are parked in Phase 2, skip pure-Dexterity enemies (1M+ Dex) to avoid stalemates; hit balanced or Str/Def targets.</li>
+            <li><strong>Turn-1 Debuffs:</strong> Throw <strong>Tear Gas (-75% enemy Dex)</strong> or <strong>Smoke Grenades</strong> on Turn 1 to guarantee hits connect.</li>
+          </ul>
+        </div>
+        <div class="bp-card">
+          <h3>Daily Gym &amp; Multiplier Hacks</h3>
+          <ul class="rule-list">
+            <li><strong>Never Cap Natural Energy:</strong> Letting natural regen hit ${st.isDonator ? '150/150' : '100/100'} wastes free gym XP. Take Xanax on cooldown (~every 6&ndash;8 hrs).</li>
+            <li><strong>Cheap Daily Happy Bump:</strong> Eat 48&ndash;49 Big Boxes of Chocolate (~$350k) right before combining 1 Xanax + daily point refill for bonus happiness.</li>
+            <li><strong>Education &amp; Stocks:</strong> Finish <strong>Sports Science</strong> first for gym gains, then <strong>Biology</strong> for <strong>Serotonin (+300% Def, +25% Life)</strong>. Aim for <strong>MCS</strong> stock (+100 E).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="green-box">
+        <strong>PRO TIP &mdash; Ratio Protection &amp; Company Path:</strong> Install <strong>TornTools</strong> or <strong>GymIQ</strong> so your gym page warns you before a specialist gym locks. Use a <strong>3&#9733;+ Music Store (+30% gym XP)</strong> to rush George's/8.0 unlocks, then swap to a <strong>10&#9733; Fitness Center (+3% gains)</strong> or <strong>10&#9733; Strip Club</strong> for end-game warring.
+      </div>
+
+      <div class="bp-footer">
+        <span>${st.name} [${st.id}] &middot; Generated by T-Chap's Torn Build Blueprint Generator</span>
+        <span>Page 2 of 2</span>
+      </div>
+    </div>
+  `;
+
+  saveLocalState();
+}
+function saveLocalState() {
+  try {
+    const payload = {
+      name: document.getElementById('playerName').value,
+      id: document.getElementById('playerId').value,
+      str: document.getElementById('statStr').value,
+      def: document.getElementById('statDef').value,
+      spd: document.getElementById('statSpd').value,
+      dex: document.getElementById('statDex').value,
+      donator: document.getElementById('isDonator').checked,
+      xanax: document.getElementById('xanaxPerDay').value,
+      refill: document.getElementById('useRefill').checked,
+      war: document.getElementById('biWeeklyWar').checked,
+      gym: document.getElementById('activeGym').value,
+      pct: document.getElementById('nextGymPct').value,
+      comp: document.getElementById('companyPerk').value,
+      stead: document.getElementById('steadfastPct').value,
+      cash: document.getElementById('cashMillions').value,
+      style: activeStyleId,
+      rDef: document.getElementById('rDef').value,
+      rDex: document.getElementById('rDex').value,
+      rStr: document.getElementById('rStr').value,
+      rSpd: document.getElementById('rSpd').value,
+      gyms: HEAVY_GYMS.map(g => ({ id: g.id, u: g.unlocked, p: g.paid })),
+      books: BOOKS_DB.filter(b => b.checked).map(b => b.id)
+    };
+    localStorage.setItem('tchap_torn_blueprint_v1', JSON.stringify(payload));
+  } catch (e) {}
+}
+
+function applyPayload(p) {
+  if (!p) return;
+  if (p.name !== undefined) document.getElementById('playerName').value = p.name;
+  if (p.id !== undefined) document.getElementById('playerId').value = p.id;
+  if (p.str !== undefined) document.getElementById('statStr').value = p.str;
+  if (p.def !== undefined) document.getElementById('statDef').value = p.def;
+  if (p.spd !== undefined) document.getElementById('statSpd').value = p.spd;
+  if (p.dex !== undefined) document.getElementById('statDex').value = p.dex;
+  if (p.donator !== undefined) document.getElementById('isDonator').checked = p.donator;
+  if (p.xanax !== undefined) document.getElementById('xanaxPerDay').value = p.xanax;
+  if (p.refill !== undefined) document.getElementById('useRefill').checked = p.refill;
+  if (p.war !== undefined) document.getElementById('biWeeklyWar').checked = p.war;
+  if (p.gym !== undefined) document.getElementById('activeGym').value = p.gym;
+  if (p.pct !== undefined) document.getElementById('nextGymPct').value = p.pct;
+  if (p.comp !== undefined) document.getElementById('companyPerk').value = p.comp;
+  if (p.stead !== undefined) document.getElementById('steadfastPct').value = p.stead;
+  if (p.cash !== undefined) document.getElementById('cashMillions').value = p.cash;
+  if (p.style !== undefined) activeStyleId = p.style;
+  if (p.rDef !== undefined) document.getElementById('rDef').value = p.rDef;
+  if (p.rDex !== undefined) document.getElementById('rDex').value = p.rDex;
+  if (p.rStr !== undefined) document.getElementById('rStr').value = p.rStr;
+  if (p.rSpd !== undefined) document.getElementById('rSpd').value = p.rSpd;
+  if (Array.isArray(p.gyms)) {
+    p.gyms.forEach(savedG => {
+      const g = HEAVY_GYMS.find(x => x.id === savedG.id);
+      if (g) { g.unlocked = Boolean(savedG.u); g.paid = Boolean(savedG.p); }
+    });
+  }
+  if (Array.isArray(p.books)) {
+    BOOKS_DB.forEach(b => { b.checked = p.books.includes(b.id); });
+  }
+}
+
+function loadLocalState() {
+  try {
+    const raw = localStorage.getItem('tchap_torn_blueprint_v1');
+    if (raw) applyPayload(JSON.parse(raw));
+  } catch (e) {}
+}
+
+function copyDiscordSummary() {
+  const st = getBuildState();
+  const adv = getTrainNextAdvice(st);
+  const text = [
+    `**Torn Build Blueprint — ${st.name} [${st.id}]**`,
+    `• **Build:** ${st.styleName} (${st.rDef}:${st.rDex}:${st.rStr}:${st.rSpd})`,
+    `• **Stats (${fmt(st.total)} total):** Def ${fmt(st.def)} | Dex ${fmt(st.dex)} | Str ${fmt(st.str)} | Spd ${fmt(st.spd)}`,
+    `• **Train Next:** **${adv.pick.label}** | **Daily Routine:** ~${fmt(st.dailyE)} E/day`,
+    `• **Cha Cha's Unlock:** ${st.energyToChacha > 0 ? '~' + st.estDaysChacha + ' days (~' + fmt(st.energyToChacha) + ' E left)' : 'Unlocked!'}`,
+    `• **Books Queued (${st.selectedBooks.length}):** ${st.selectedBooks.map(b => b.name).join(', ') || 'None'}`
+  ].join('\n');
+  navigator.clipboard.writeText(text).then(() => showToast('Discord summary copied to clipboard!'));
+}
+
+function copyBuildCode() {
+  saveLocalState();
+  const raw = localStorage.getItem('tchap_torn_blueprint_v1') || '{}';
+  const code = btoa(unescape(encodeURIComponent(raw)));
+  navigator.clipboard.writeText(code).then(() => showToast('Shareable Build Code copied!'));
+}
+
+function importBuildCode() {
+  const code = prompt('Paste a Shareable Build Code:');
+  if (!code) return;
+  try {
+    const json = decodeURIComponent(escape(atob(code.trim())));
+    applyPayload(JSON.parse(json));
+    renderGyms();
+    renderStyles();
+    renderBooks();
+    updateAll();
+    showToast('Build Code loaded successfully!');
+  } catch (e) {
+    alert('Invalid Build Code. Please check the pasted text and try again.');
+  }
+}
+
+loadLocalState();
+renderGyms();
+renderStyles();
+renderBooks();
+updateAll();
+</script>
+</body>
+</html>
