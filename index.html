@@ -726,38 +726,54 @@ const PLAYSTYLES = [
     id: 'baldr_def',
     name: "Baldr's Defense-Primary",
     tag: '100 : 80 : 72 : 72 (Safe 100:78:70:70)',
-    desc: 'Tank-Bruiser. Uses Isoyama (8.0 Def), Balboas (7.5 Dex), & George (7.3 Str/Spd). Zero combat weaknesses.',
+    desc: 'Tank-Bruiser. Best for Ranked Wars & holding walls while still landing solid hits.',
+    gyms: "Mr. Isoyama's (8.0 Def), Balboas (7.5 Dex), George's (7.3 Str/Spd)",
+    pros: 'Takes near-zero damage from balanced/Str hitters; keeps 25% Dexterity so temporary debuffs do not cripple you; zero major combat weaknesses.',
+    cons: 'Slower single-turn knockouts than pure Strength builds; requires strict ratio discipline so Dexterity stays <= 79% of Defense.',
     weights: { def: 100, dex: 80, str: 72, spd: 72 }
   },
   {
     id: 'baldr_dex',
     name: "Baldr's Dexterity-Primary",
     tag: '80 : 100 : 72 : 72 (Safe 78:100:70:70)',
-    desc: 'Dodge-Bruiser. Uses The Elites (8.0 Dex), Balboas (7.5 Def), & George (7.3 Str/Spd). High evade rate.',
+    desc: 'Dodge-Bruiser. Best for frustrating attackers and forcing misses in wars & mug defense.',
+    gyms: "The Elites (8.0 Dex), Balboas (7.5 Def), George's (7.3 Str/Spd)",
+    pros: 'Makes equal-stat opponents miss constantly; backed up by 25% Defense so stray hits do not one-shot you.',
+    cons: 'Vulnerable to Tear Gas (-75% Dex) and Epinephrine/high-Speed opponents if caught without temporary counters.',
     weights: { def: 80, dex: 100, str: 72, spd: 72 }
   },
   {
     id: 'baldr_str',
     name: "Baldr's Strength-Primary",
     tag: '72 : 72 : 100 : 80 (Safe 70:70:100:78)',
-    desc: 'Heavy Hitter. Uses Gym 3000 (8.0 Str), Frontline (7.5 Spd), & George (7.3 Def/Dex). Fast knockouts.',
+    desc: 'Heavy Hitter. Best for fast, high-damage knockouts and punching through armored targets.',
+    gyms: "Gym 3000 (8.0 Str), Frontline Fitness (7.5 Spd), George's (7.3 Def/Dex)",
+    pros: 'Highest raw damage output and accuracy among Baldr builds; ends fights in fewer turns.',
+    cons: 'Takes heavier incoming damage than Defense/Dexterity mains; relies on winning fast or using Smoke/Tear Gas.',
     weights: { def: 72, dex: 72, str: 100, spd: 80 }
   },
   {
     id: 'hanks_def',
     name: "Hank's Dual-Specialist",
     tag: '100 : 12 : 80 : 80 (Dumps Dex <10%)',
-    desc: 'Max gym dots via Isoyama (8.0 Def) + Frontline (7.5 Str/Spd). Skips Balboas; vulnerable to temp debuffs.',
+    desc: 'Max Gym Dots. Best for pure stat-gain min-maxers willing to sacrifice one defensive stat.',
+    gyms: "Mr. Isoyama's (8.0 Def), Frontline Fitness (7.5 Str/Spd) — skips Balboas",
+    pros: 'Trains all three active stats in 7.5–8.0 dot specialist gyms; skips George\'s (7.3) completely for faster raw total stat growth.',
+    cons: 'Leaves Dexterity dumped under 10% (or Defense dumped in Dex-Hank\'s), meaning opponents hit you 100% of the time.',
     weights: { def: 100, dex: 12, str: 80, spd: 80 }
   },
   {
     id: 'balanced',
     name: 'Balanced All-Rounder',
     tag: '100 : 100 : 100 : 100 (George 7.3)',
-    desc: 'Equal stats across all 4 categories. Simple to maintain, but misses 7.5–8.0 Specialist Gym multipliers.',
+    desc: 'Even Split. Best for casual players who want zero ratio math or lock-out rules to track.',
+    gyms: "George's (7.3 All Stats) — no Specialist Gyms unlocked",
+    pros: 'Zero risk of ever locking a gym; no hard counter weaknesses against any single stat build.',
+    cons: 'Misses out on 7.5 and 8.0 Specialist Gym multipliers forever, resulting in ~10–15% fewer stats per energy long-term.',
     weights: { def: 100, dex: 100, str: 100, spd: 100 }
   }
 ];
+
 
 const BOOKS_DB = [
   { id: 'self_def', name: 'Self Defense In The Workplace', effect: '+30% Defense gym gains (31d)', timing: 'Use at 50M+ Defense inside Mr. Isoyama\'s (8.0 Def) with max Sports Science & FHCs.', checked: false },
@@ -962,6 +978,29 @@ function renderStyles() {
       <p>${s.desc}</p>
     </div>
   `).join('');
+
+  let detailBox = document.getElementById('styleDetailBox');
+  if (!detailBox) {
+    detailBox = document.createElement('div');
+    detailBox.id = 'styleDetailBox';
+    detailBox.style.cssText = 'background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #2563eb;border-radius:8px;padding:10px 13px;margin-bottom:12px;font-size:12.5px;color:#334155;line-height:1.45;';
+    wrap.parentNode.insertBefore(detailBox, wrap.nextSibling);
+  }
+
+  const sel = PLAYSTYLES.find(s => s.id === activeStyleId);
+  if (sel) {
+    detailBox.innerHTML = `
+      <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">${sel.name} &mdash; Strategy &amp; Gym Breakdown</div>
+      <div><strong>Gyms Used:</strong> ${sel.gyms}</div>
+      <div><strong>Strengths:</strong> ${sel.pros}</div>
+      <div><strong>Trade-offs:</strong> ${sel.cons}</div>
+    `;
+  } else {
+    detailBox.innerHTML = `
+      <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">Custom Stat Ratio Weights</div>
+      <div>You are using custom ratio weights. To unlock <strong>Balboas/Frontline (7.5 dots)</strong>, keep your top pair &ge; 25% higher than your bottom pair. To unlock an <strong>8.0 Specialist Gym</strong>, keep your #1 stat &ge; 25% higher than your #2 stat.</div>
+    `;
+  }
 }
 
 function selectStyle(id) {
