@@ -249,28 +249,29 @@
   .advisor-banner strong { color: #1e3a8a; }
 
   .blueprint-page {
+    max-width: 790px;
+    margin: 0 auto 22px auto;
     background: #ffffff;
     border: 1px solid #cbd5e1;
     border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    padding: 26px 28px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
   }
   .hero-header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #1d4ed8 100%);
     color: #ffffff;
     border-radius: 12px;
-    padding: 18px 20px;
+    padding: 20px 22px;
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 14px;
+    gap: 18px;
+    margin-bottom: 16px;
   }
   .avatar-frame {
-    width: 76px;
-    height: 76px;
-    border-radius: 10px;
-    border: 2px solid rgba(255, 255, 255, 0.35);
+    width: 82px;
+    height: 82px;
+    border-radius: 11px;
+    border: 2px solid rgba(255, 255, 255, 0.38);
     background: #1e293b;
     overflow: hidden;
     flex-shrink: 0;
@@ -278,154 +279,159 @@
     align-items: center;
     justify-content: center;
     font-weight: 800;
-    font-size: 20px;
+    font-size: 22px;
     color: #93c5fd;
   }
   .avatar-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .hero-eyebrow {
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
     color: #93c5fd;
     margin-bottom: 3px;
   }
-  .hero-title { font-size: 21px; font-weight: 800; line-height: 1.15; margin-bottom: 6px; }
+  .hero-title { font-size: 23px; font-weight: 800; line-height: 1.15; margin-bottom: 7px; letter-spacing: -0.01em; }
   .hero-pill {
     display: inline-block;
     background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 999px;
-    padding: 3px 11px;
+    padding: 3px 12px;
     font-size: 11.5px;
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
   }
-  .hero-sub { font-size: 11.5px; color: #dbeafe; }
+  .hero-sub { font-size: 12px; color: #dbeafe; line-height: 1.35; }
 
   .kpi-row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .kpi-card {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
     border-radius: 9px;
-    padding: 10px 12px;
+    padding: 11px 12px;
   }
-  .kpi-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: #1e40af; letter-spacing: 0.04em; }
-  .kpi-val { font-size: 17px; font-weight: 800; color: #0f172a; margin: 2px 0; }
-  .kpi-sub { font-size: 10.5px; color: #475569; }
+  .kpi-label { font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: #475569; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 18px; font-weight: 800; color: #0f172a; margin: 3px 0; }
+  .kpi-sub { font-size: 10.5px; color: #64748b; line-height: 1.3; }
 
   .upper-split {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .bp-card {
-    border: 1px solid var(--border);
+    border: 1px solid #e2e8f0;
     border-radius: 10px;
-    padding: 12px 14px;
-    background: #fff;
+    padding: 13px 15px;
+    background: #f8fafc;
   }
   .bp-card h3 {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: #1e3a8a;
-    margin-bottom: 9px;
+    margin-bottom: 10px;
   }
-  .stat-bar-row { margin-bottom: 8px; }
-  .stat-bar-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; }
+  .stat-bar-row { margin-bottom: 10px; }
+  .stat-bar-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; font-weight: 700; margin-bottom: 4px; }
+  .stat-bar-val { font-size: 11.5px; font-weight: 800; text-align: right; }
   .bar-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 999px; }
-  .rule-list { padding-left: 16px; font-size: 11.5px; color: #334155; }
-  .rule-list li { margin-bottom: 5px; }
+  .rule-list { padding-left: 15px; font-size: 11.5px; color: #334155; }
+  .rule-list li { margin-bottom: 6px; line-height: 1.38; }
 
   .sec-heading {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 800;
     color: #0f172a;
-    border-left: 4px solid var(--blue);
-    padding-left: 9px;
-    margin: 12px 0 9px;
+    border-left: 4px solid #2563eb;
+    padding-left: 10px;
+    margin: 14px 0 10px;
   }
   .phase-box {
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--blue);
-    border-radius: 9px;
-    padding: 11px 14px;
-    margin-bottom: 10px;
-    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 12px;
+    background: #f8fafc;
   }
-  .phase-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .phase-top h4 { font-size: 13px; font-weight: 800; color: #0f172a; }
+  .phase-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .phase-top h4 { font-size: 13.5px; font-weight: 800; color: #0f172a; }
   .phase-badge {
-    background: #eff6ff;
-    color: #1d4ed8;
-    border: 1px solid #bfdbfe;
+    background: #dbeafe;
+    color: #1e40af;
     border-radius: 999px;
-    padding: 2px 9px;
+    padding: 3px 10px;
     font-size: 10.5px;
-    font-weight: 700;
+    font-weight: 800;
     white-space: nowrap;
   }
+  .phase-badge.green { background: #dcfce7; color: #166534; }
+  .phase-badge.purple { background: #ede9fe; color: #5b21b6; }
   .phase-box ul { padding-left: 16px; font-size: 11.5px; color: #334155; }
-  .phase-box li { margin-bottom: 4px; }
+  .phase-box li { margin-bottom: 5px; line-height: 1.4; }
 
   table.bp-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 11.5px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+    border: 1px solid #e2e8f0;
   }
   table.bp-table th {
     background: #0f172a;
     color: #ffffff;
     text-align: left;
-    padding: 7px 9px;
-    font-size: 10.5px;
+    padding: 9px 10px;
+    font-size: 10px;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
   }
-  table.bp-table td { padding: 7px 9px; border-bottom: 1px solid var(--border); }
+  table.bp-table td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; line-height: 1.38; }
   table.bp-table tr:nth-child(even) td { background: #f8fafc; }
 
   .warn-box {
-    background: var(--red-bg);
-    border: 1px solid var(--red-border);
-    color: var(--red-ink);
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
     border-radius: 9px;
-    padding: 10px 13px;
+    padding: 12px 14px;
     font-size: 11.5px;
+    line-height: 1.4;
     margin-bottom: 14px;
   }
   .green-box {
-    background: var(--green-bg);
-    border: 1px solid var(--green-border);
-    color: var(--green-ink);
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
     border-radius: 9px;
-    padding: 10px 13px;
+    padding: 11px 14px;
     font-size: 11.5px;
-    margin-top: 10px;
+    line-height: 1.4;
+    margin-top: 12px;
   }
   .bp-footer {
     display: flex;
     justify-content: space-between;
     font-size: 10.5px;
     color: #64748b;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid #e2e8f0;
     padding-top: 8px;
-    margin-top: 12px;
+    margin-top: 14px;
   }
 
   @media print {
-    @page { size: letter; margin: 0.38in; }
+    @page { size: letter; margin: 0.35in; }
     body {
       background: #ffffff !important;
       padding: 0 !important;
@@ -435,6 +441,7 @@
     .no-print { display: none !important; }
     .app-shell { max-width: 100% !important; }
     .blueprint-page {
+      max-width: 100% !important;
       border: none !important;
       box-shadow: none !important;
       padding: 0 !important;
@@ -443,6 +450,7 @@
     .page-break { page-break-before: always; break-before: page; padding-top: 4px !important; }
     .phase-box, .bp-card, .warn-box, .green-box, table.bp-table tr { break-inside: avoid; }
   }
+
 </style>
 </head>
 <body>
@@ -998,52 +1006,53 @@ function updateAll() {
     ? st.selectedBooks.map((b, i) => `<tr><td><strong>${i + 1}. ${b.name}</strong></td><td>${b.effect}</td><td>${b.timing}</td></tr>`).join('')
     : `<tr><td colspan="3" style="color:#64748b;">No books selected in Section 5. Expand Owned Books above to add books.</td></tr>`;
 
-  document.getElementById('blueprintOutput').innerHTML = `
+   document.getElementById('blueprintOutput').innerHTML = `
     <div class="blueprint-page">
       <div class="hero-header">
         <div class="avatar-frame">${avatarHtml}</div>
         <div>
-          <div class="hero-eyebrow">TORN CITY CUSTOM END-GAME BUILD BLUEPRINT</div>
+          <div class="hero-eyebrow">TORN CITY CUSTOM END-GAME BUILD BLUEPRINT &bull; VERSION 2</div>
           <div class="hero-title">${st.styleName} Pro Guide</div>
-          <div class="hero-pill">Player: ${st.name} [${st.id}] &nbsp;&middot;&nbsp; Build: ${st.rDef} : ${st.rDex} : ${st.rStr} : ${st.rSpd}</div>
-          <div class="hero-sub">Custom roadmap from current stats (${fmt(st.total)} total) through Specialist Gyms, Books &amp; Combat</div>
+          <div class="hero-pill">Player: ${st.name} [${st.id}] &nbsp;&bull;&nbsp; Build: ${st.rDef} : ${st.rDex} : ${st.rStr} : ${st.rSpd}</div>
+          <div class="hero-sub">Step-by-step roadmap from current stats (${fmt(st.total)} total) through Specialist Gyms, Book Sequencing &amp; End-Game Combat</div>
         </div>
       </div>
 
       <div class="kpi-row">
-        <div class="kpi-card"><div class="kpi-label">Starting Baseline</div><div class="kpi-val">${fmt(st.total)}</div><div class="kpi-sub">${st.isDonator ? 'Donator/Sub' : 'Standard'}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Daily Energy</div><div class="kpi-val">~${fmt(st.dailyE)} E/day</div><div class="kpi-sub">${st.xanax}x Xan + ${st.refillE} Refill + ~${st.natE} Nat</div></div>
-        <div class="kpi-card"><div class="kpi-label">To Cha Cha's</div><div class="kpi-val">${st.energyToChacha > 0 ? '~' + st.estDaysChacha + ' Days' : 'Unlocked!'}</div><div class="kpi-sub">${st.energyToChacha > 0 ? '~' + fmt(st.energyToChacha) + ' E left' : 'Ready for Specialists'}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Target End Ratio</div><div class="kpi-val">${st.rDef}:${st.rDex}:${st.rStr}:${st.rSpd}</div><div class="kpi-sub">${pctDef}% / ${pctDex}% / ${pctStr}% / ${pctSpd}%</div></div>
+        <div class="kpi-card"><div class="kpi-label">Starting Baseline</div><div class="kpi-val">${fmt(st.total)}</div><div class="kpi-sub">${st.isDonator ? 'Donator/Sub' : 'Standard'} across 4 stats</div></div>
+        <div class="kpi-card"><div class="kpi-label">Daily Energy Routine</div><div class="kpi-val">~${fmt(st.dailyE)} E/day</div><div class="kpi-sub">${st.xanax}x Xanax (${st.xanax * 250}) + Refill (${st.refillE}) + Nat (~${st.natE})</div></div>
+        <div class="kpi-card"><div class="kpi-label">Time to Cha Cha's</div><div class="kpi-val">${st.energyToChacha > 0 ? '~' + st.estDaysChacha + ' Days' : 'Unlocked!'}</div><div class="kpi-sub">${st.energyToChacha > 0 ? fmt(st.energyToChacha) + ' E base left' : 'Ready for Specialist Gyms'}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Phase 1 Cash Needed</div><div class="kpi-val">$50,000,000</div><div class="kpi-sub">Skip Force ($15M) &amp; Cha Cha's ($20M) fees</div></div>
       </div>
+
       <div class="upper-split">
         <div class="bp-card">
           <h3>${st.name}'s Starting Stats &amp; End-Game Split</h3>
           <div class="stat-bar-row">
-            <div class="stat-bar-top"><span>Defense (Target ${pctDef}%)</span><span>${fmt(st.def)}</span></div>
+            <div class="stat-bar-top"><span>Defense (#1 Primary &mdash; 8.0 Gym)</span><span class="stat-bar-val" style="color:#2563eb;">${fmt(st.def)} &rarr; ${pctDef}%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:${pctDef}%;background:#2563eb;"></div></div>
           </div>
           <div class="stat-bar-row">
-            <div class="stat-bar-top"><span>Dexterity (Target ${pctDex}%)</span><span>${fmt(st.dex)}</span></div>
+            <div class="stat-bar-top"><span>Dexterity (#2 Secondary &mdash; 7.5 Gym)</span><span class="stat-bar-val" style="color:#10b981;">${fmt(st.dex)} &rarr; ${pctDex}%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:${pctDex}%;background:#10b981;"></div></div>
           </div>
           <div class="stat-bar-row">
-            <div class="stat-bar-top"><span>Strength (Target ${pctStr}%)</span><span>${fmt(st.str)}</span></div>
+            <div class="stat-bar-top"><span>Strength (#3 Offense &mdash; George's 7.3)</span><span class="stat-bar-val" style="color:#f59e0b;">${fmt(st.str)} &rarr; ${pctStr}%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:${pctStr}%;background:#f59e0b;"></div></div>
           </div>
-          <div class="stat-bar-row">
-            <div class="stat-bar-top"><span>Speed (Target ${pctSpd}%)</span><span>${fmt(st.spd)}</span></div>
+          <div class="stat-bar-row" style="margin-bottom:0;">
+            <div class="stat-bar-top"><span>Speed (#4 Hit Chance &mdash; George's 7.3)</span><span class="stat-bar-val" style="color:#8b5cf6;">${fmt(st.spd)} &rarr; ${pctSpd}%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:${pctSpd}%;background:#8b5cf6;"></div></div>
           </div>
         </div>
 
         <div class="bp-card">
-          <h3>Core Specialist Gym Unlock Rules</h3>
+          <h3>Core Specialist Gym &amp; Job Rules</h3>
           <ul class="rule-list">
-            <li><strong>Balboas Gym ($50M):</strong> Unlocks once Cha Cha's bar hits 100% (skip Cha Cha's $20M fee). Requires <strong>(Def + Dex) &ge; 1.25 &times; (Str + Spd)</strong>.</li>
-            <li><strong>8.0 Specialist Gyms ($100M):</strong> Unlocks after George's ($100M). Requires your primary stat to be at least <strong>25% higher</strong> than your 2nd-highest stat.</li>
+            <li><strong>Balboas Gym (7.5 Def / 7.5 Dex &mdash; $50M):</strong> Unlocks once Cha Cha's reaches 100% (no need to buy Cha Cha's $20M fee). Requires <strong>(Def + Dex) &ge; 1.25 &times; (Str + Spd)</strong>.</li>
+            <li><strong>8.0 Specialist Gyms ($100M):</strong> Unlocks after George's ($100M). Requires your primary stat &ge; <strong>1.25 &times;</strong> your 2nd highest stat.</li>
+            <li><strong>Why Baldr's Beats Full Tank (Hank's):</strong> Hank's leaves Dexterity &lt;10%, making you vulnerable to temp debuffs. Baldr's keeps Str/Spd at 72% of Defense&mdash;solid hits + huge mitigation.</li>
             <li><strong>Gym XP Rule:</strong> Unlock bars fill strictly from <em>energy spent</em>, not which gym you train in&mdash;skip buying intermediate gyms to save cash.</li>
-            <li><strong>50M Exponential Curve:</strong> Gym gains scale exponentially up to <strong>50,000,000 per stat</strong> before turning linear.</li>
           </ul>
         </div>
       </div>
@@ -1052,45 +1061,45 @@ function updateAll() {
 
       <div class="phase-box">
         <div class="phase-top">
-          <h4>PHASE 1: Heavy-Weight Gyms &rarr; Cha Cha's Unlock</h4>
-          <span class="phase-badge">${st.energyToChacha > 0 ? '~' + st.estDaysChacha + ' Days &middot; ~' + fmt(st.energyToChacha) + ' E' : 'Complete'}</span>
+          <h4>PHASE 1: Heavy-Weight Gyms &rarr; Cha Cha's (Pivot Immediately)</h4>
+          <span class="phase-badge">${st.energyToChacha > 0 ? '~' + st.estDaysChacha + ' Days &bull; ~' + fmt(st.energyToChacha) + ' Base E' : 'Complete'}</span>
         </div>
         <ul>
-          <li><strong>Pivot Immediately:</strong> Train 100% into <strong>${p1Lead}</strong> while pausing ${p1Freeze}. Happy jumping is no longer optimal on 3x Xanax unless in a 10&#9733; Adult Novelties (up to 800k/stat).</li>
-          <li><strong>Skip Membership Fees:</strong> Do <strong>NOT</strong> pay for Force Training ($15M) or Cha Cha's ($20M) once unlocked&mdash;save <strong>$35,000,000</strong> and unlock Balboas/Frontline directly.</li>
-          <li><strong>Cash Prep:</strong> Have <strong>$50,000,000</strong> ready (Current cash: $${st.cashMillions}M) to buy your first 7.5-dot Specialist Gym on Day 1.</li>
+          <li><strong>Pivot Immediately:</strong> Train 100% into <strong>${p1Lead}</strong> while freezing ${p1Freeze}. Do NOT push all stats to 400k first or do eDVD happy jumps&mdash;on 3x Xanax + refills, pivoting now gets you into 7.5-dot specialists immediately.</li>
+          <li><strong>Skip Both Force ($15M) &amp; Cha Cha's ($20M) Fees:</strong> Save <strong>$35,000,000</strong> by leaving both unpurchased when their bars hit 100%. Have <strong>$50,000,000</strong> ready (Current cash: $${st.cashMillions}M) to buy your first 7.5-dot Specialist Gym on Day 1.</li>
         </ul>
       </div>
 
-      <div class="phase-box">
+      <div class="phase-box" style="margin-bottom:0;">
         <div class="phase-top">
-          <h4>PHASE 2: 7.5-Dot Specialist Gym &rarr; George's Unlock</h4>
-          <span class="phase-badge">7.5 Multiplier &middot; 25 E/train</span>
+          <h4>PHASE 2: 7.5-Dot Specialist Gym &rarr; George's (Building the Lead)</h4>
+          <span class="phase-badge green">Months 2&ndash;7 &bull; 7.5 Multiplier</span>
         </div>
         <ul>
-          <li><strong>Widen Primary Lead:</strong> Train in your 7.5-dot gym while keeping your primary stat at least <strong>26&ndash;28% higher</strong> than your secondary stat so your 8.0-dot gym opens with George's.</li>
-          <li><strong>Skip Late Heavy-Weights:</strong> Do <strong>NOT</strong> buy Atlas ($30M), Last Round ($50M), or The Edge ($75M)&mdash;save <strong>$155,000,000</strong> until hunting the Gold Belt merit later.</li>
-          <li><strong>Cash Prep:</strong> Set aside <strong>$200,000,000</strong> ($100M George's + $100M 8.0 Specialist Gym) before George's reaches 100%.</li>
-        </ul>
-      </div>
-
-      <div class="phase-box">
-        <div class="phase-top">
-          <h4>PHASE 3: George's &amp; End-Game 3-Gym Specialist Loop</h4>
-          <span class="phase-badge">Target ${st.rDef}:${st.rDex}:${st.rStr}:${st.rSpd}</span>
-        </div>
-        <ul>
-          <li><strong>Assign Your Gyms:</strong> Train your #1 stat in its <strong>8.0-dot Specialist Gym</strong> (50 E/train), #2 stat in <strong>Balboas/Frontline (7.5 dots)</strong> (25 E/train), and catch up 3rd/4th stats in <strong>George's (7.3 dots)</strong> (10 E/train) toward 50M.</li>
+          <li><strong>Widen Primary Gap:</strong> Keep lower stats parked at ~255k (or add small Steadfast bumps while keeping Def+Dex &ge; 1.25&times; Str+Spd). Push primary stat at least <strong>26&ndash;28% higher</strong> than 2nd stat (~6.5M / ~5.0M) so your 8.0-dot gym opens automatically with George's.</li>
+          <li><strong>Skip Intermediate Gyms:</strong> Do <strong>NOT</strong> buy Atlas ($30M), Last Round ($50M), or The Edge ($75M)&mdash;save <strong>$155,000,000</strong>. Set aside <strong>$200,000,000</strong> ($100M George's + $100M 8.0 Specialist Gym) before George's opens.</li>
         </ul>
       </div>
 
       <div class="bp-footer">
-        <span>${st.name} [${st.id}] &middot; Custom Torn City Build Blueprint</span>
-        <span>Page 1 of 2</span>
+        <span>${st.name} [${st.id}] &bull; Torn City ${st.styleName} (${st.rDef} : ${st.rDex} : ${st.rStr} : ${st.rSpd})</span>
+        <span>Page 1 of 3</span>
       </div>
     </div>
+
     <div class="blueprint-page page-break">
-      <div class="sec-heading" style="margin-top:0;">Exact Stat Milestones &amp; Specialist Lock-Out Guardrails</div>
+      <div class="phase-box">
+        <div class="phase-top">
+          <h4>PHASE 3: George's &amp; End-Game Specialist Loop</h4>
+          <span class="phase-badge purple">3-Gym Rotation &bull; ${st.rDef}:${st.rDex}:${st.rStr}:${st.rSpd}</span>
+        </div>
+        <ul>
+          <li><strong>Unlock &amp; Assign Gyms:</strong> Buy <strong>George's ($100M)</strong> and your <strong>8.0 Specialist Gym ($100M)</strong> on the same day. Train #1 stat in <strong>8.0 Specialist</strong> (50 E/train), #2 stat in <strong>7.5 Specialist</strong> (25 E/train), and 3rd/4th stats in <strong>George's</strong> (7.3 dots, 10 E/train).</li>
+          <li><strong>50M Exponential Catch-Up:</strong> Gym gains scale exponentially up to 50M per stat. Once in George's, bring lower stats up toward ~70&ndash;72% of your primary stat to capture the exponential curve without locking specialist gyms.</li>
+        </ul>
+      </div>
+
+      <div class="sec-heading">Exact Stat Milestones &amp; Specialist Lock-Out Guardrails</div>
       <table class="bp-table">
         <thead>
           <tr>
@@ -1099,24 +1108,31 @@ function updateAll() {
             <th>Dexterity (${st.rDex})</th>
             <th>Strength (${st.rStr})</th>
             <th>Speed (${st.rSpd})</th>
-            <th>Key Action</th>
+            <th>Key Action &amp; Buffer</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>0. Starting Today</strong></td><td>${fmt(st.def)}</td><td>${fmt(st.dex)}</td><td>${fmt(st.str)}</td><td>${fmt(st.spd)}</td><td>Train ${adv.pick.label} first</td></tr>
-          <tr><td><strong>1. Cha Cha's 100%</strong></td><td>~${fmt(m1Def)}</td><td>~${fmt(m1Dex)}</td><td>${fmt(st.str)}</td><td>${fmt(st.spd)}</td><td>Buy Specialist Gym ($50M)</td></tr>
+          <tr><td><strong>0. Starting Today</strong></td><td>${fmt(st.def)}</td><td>${fmt(st.dex)}</td><td>${fmt(st.str)}</td><td>${fmt(st.spd)}</td><td>Freeze Str/Spd; train ${adv.pick.label}</td></tr>
+          <tr><td><strong>1. Cha Cha's 100%</strong></td><td>~${fmt(m1Def)}</td><td>~${fmt(m1Dex)}</td><td>${fmt(st.str)}</td><td>${fmt(st.spd)}</td><td>Skip Cha Cha fee; buy Specialist ($50M)</td></tr>
           <tr><td><strong>2. George's Unlock</strong></td><td>6,500,000</td><td>5,000,000</td><td>${fmt(st.str)}</td><td>${fmt(st.spd)}</td><td>Buy George's + 8.0 Gym ($200M)</td></tr>
-          <tr><td><strong>3. First Ratio Sync</strong></td><td>${fmt(m3.def)}</td><td>${fmt(m3.dex)}</td><td>${fmt(m3.str)}</td><td>${fmt(m3.spd)}</td><td>Maintain +27% safe buffers</td></tr>
-          <tr><td><strong>4. Book Spike Launch</strong></td><td>${fmt(m4.def)}</td><td>${fmt(m4.dex)}</td><td>${fmt(m4.str)}</td><td>${fmt(m4.spd)}</td><td>Pop 31d/62d gym book combo</td></tr>
-          <tr><td><strong>5. 10M Book Cap</strong></td><td>${fmt(m6.def)}</td><td>${fmt(m6.dex)}</td><td>${fmt(m6.str)}</td><td>${fmt(m6.spd)}</td><td>Pop +5% (up to 10M) books</td></tr>
+          <tr><td><strong>3. First Catch-Up</strong></td><td>${fmt(m3.def)}</td><td>${fmt(m3.dex)}</td><td>${fmt(m3.str)}</td><td>${fmt(m3.spd)}</td><td>Safe +28% primary &amp; +27% pair buffers</td></tr>
+          <tr><td><strong>4. Book Combo Launch</strong></td><td>${fmt(m4.def)}</td><td>${fmt(m4.dex)}</td><td>${fmt(m4.str)}</td><td>${fmt(m4.spd)}</td><td>Start 62-day gym book streak</td></tr>
+          <tr><td><strong>5. 10M Book Cap</strong></td><td>${fmt(m6.def)}</td><td>${fmt(m6.dex)}</td><td>${fmt(m6.str)}</td><td>${fmt(m6.spd)}</td><td>Pop +5% (up to 10M) stat books</td></tr>
         </tbody>
       </table>
 
-      <div class="warn-box">
-        <strong>CRITICAL WARNING &mdash; Specialist Gym Lock-Out Guardrails:</strong> Torn checks specialist gym ratios on <em>every single train</em>. Never let your 2nd-highest stat exceed <strong>79% of your primary stat</strong> (locks 8.0-dot gym), and never let your lower stat pair exceed <strong>79% of your upper stat pair</strong> (locks Balboas/Frontline). Always push primary stats past target before catching up lower stats.
+      <div class="warn-box" style="margin-bottom:0;">
+        <strong>CRITICAL WARNING: Specialist Gym Lock-Out Guardrails</strong><br>
+        Torn checks specialist gym ratios on every single train. <strong>Never let your 2nd-highest stat exceed 79% of your primary stat</strong> (locks your 8.0 gym), and <strong>never let your lower stat pair exceed 79% of your upper stat pair</strong> (locks Balboas/Frontline). Always train your primary stat slightly past its target before catching up lower stats.
       </div>
 
-      <div class="sec-heading">Phase 4: Optimal Execution Order for ${st.name}'s Owned Books</div>
+      <div class="bp-footer">
+        <span>${st.name} [${st.id}] &bull; Torn City ${st.styleName} (${st.rDef} : ${st.rDex} : ${st.rStr} : ${st.rSpd})</span>
+        <span>Page 2 of 3</span>
+      </div>
+    </div>
+    <div class="blueprint-page page-break">
+      <div class="sec-heading" style="margin-top:0;">Phase 4: Optimal Execution Order for ${st.name}'s Books</div>
       <table class="bp-table">
         <thead>
           <tr><th style="width:28%;">Book Title</th><th style="width:27%;">Effect &amp; Duration</th><th>Exact Timing &amp; Execution Strategy</th></tr>
@@ -1124,36 +1140,38 @@ function updateAll() {
         <tbody>${bookRows}</tbody>
       </table>
 
+      <div class="sec-heading">${st.biWeeklyWar ? 'Bi-Weekly Ranked War Strategy &amp; Pro Multipliers' : 'Ranked War Strategy &amp; Pro Multipliers'}</div>
       <div class="upper-split" style="margin-bottom:0;">
         <div class="bp-card">
-          <h3>${st.biWeeklyWar ? 'Bi-Weekly Ranked War Survival Rules' : 'Ranked War & Combat Rules'}</h3>
+          <h3>${st.biWeeklyWar ? 'Bi-Weekly Ranked War Survival Rules' : 'Ranked War Combat Rules'}</h3>
           <ul class="rule-list">
+            <li><strong>Harder to Farm:</strong> Focusing Def/Dex in Phases 1&ndash;2 makes you an awkward defensive wall against equal-stat enemies while funding gym unlocks.</li>
             <li><strong>No Xanax in War Windows:</strong> Xanax cuts all stats by <strong>-35%</strong> while active. Stop Xanax 6&ndash;8 hrs pre-war and use <strong>Vicodin (+25% all stats)</strong> during fights.</li>
-            <li><strong>Smart Target Selection:</strong> While lower stats are parked in Phase 2, skip pure-Dexterity enemies (1M+ Dex) to avoid stalemates; hit balanced or Str/Def targets.</li>
-            <li><strong>Turn-1 Debuffs:</strong> Throw <strong>Tear Gas (-75% enemy Dex)</strong> or <strong>Smoke Grenades</strong> on Turn 1 to guarantee hits connect.</li>
+            <li><strong>Smart Target Selection (Phase 2):</strong> While Str/Spd sit at ~255k, skip pure-Dex enemies (1M+ Dex) and 5M+ Def turtles to avoid stalemates. Attack balanced or Str/Def fighters.</li>
+            <li><strong>Turn-1 Debuffs &amp; Stealth:</strong> Throw <strong>Tear Gas (-75% enemy Dex)</strong> or <strong>Smoke Grenades</strong> on Turn 1 for clean hits.</li>
           </ul>
         </div>
         <div class="bp-card">
-          <h3>Daily Gym &amp; Multiplier Hacks</h3>
+          <h3>Daily Gym &amp; Combat Loadout Hacks</h3>
           <ul class="rule-list">
-            <li><strong>Never Cap Natural Energy:</strong> Letting natural regen hit ${st.isDonator ? '150/150' : '100/100'} wastes free gym XP. Take Xanax on cooldown (~every 6&ndash;8 hrs).</li>
-            <li><strong>Cheap Daily Happy Bump:</strong> Eat 48&ndash;49 Big Boxes of Chocolate (~$350k) right before combining 1 Xanax + daily point refill for bonus happiness.</li>
-            <li><strong>Education &amp; Stocks:</strong> Finish <strong>Sports Science</strong> first for gym gains, then <strong>Biology</strong> for <strong>Serotonin (+300% Def, +25% Life)</strong>. Aim for <strong>MCS</strong> stock (+100 E).</li>
+            <li><strong>Never Cap Natural Energy:</strong> Letting natural regen sit at ${st.isDonator ? '150/150' : '100/100'} wastes free gym XP. Take Xanax on cooldown (~every 6&ndash;8 hrs).</li>
+            <li><strong>Daily Mini-Happy Bump:</strong> Combine 48&ndash;49 Big Boxes of Chocolate (~$350k) right before using 1 Xanax + your daily point refill for bonus happiness.</li>
+            <li><strong>Education &amp; Boosters:</strong> Finish <strong>Sports Science</strong> first for gym gains, then <strong>Biology</strong> to unlock <strong>Serotonin (+300% Defense &amp; +25% Life in battle)</strong>.</li>
+            <li><strong>Gear &amp; Weapons:</strong> Pair high-rating armor (<strong>Riot, Assault, Vanguard</strong>) with accurate primary weapons (<strong>ArmaLite M-15A4</strong>) + <strong>Macana</strong> melee.</li>
           </ul>
         </div>
       </div>
 
       <div class="green-box">
-        <strong>PRO TIP &mdash; Ratio Protection &amp; Company Path:</strong> Install <strong>TornTools</strong> or <strong>GymIQ</strong> so your gym page warns you before a specialist gym locks. Use a <strong>3&#9733;+ Music Store (+30% gym XP)</strong> to rush George's/8.0 unlocks, then swap to a <strong>10&#9733; Fitness Center (+3% gains)</strong> or <strong>10&#9733; Strip Club</strong> for end-game warring.
+        <strong>GYMIQ, STOCKS &amp; LATE-GAME MERIT CLEANUP:</strong> Keep <strong>GymIQ</strong> set to <strong>Defense x1.00 / Dex x0.80 / Str x0.72 / Spd x0.72</strong> with <strong>War Mode ON</strong> during Phases 1&ndash;2 (toggle OFF in Phase 3). Aim for the <strong>MCS stock block</strong> (+100 E) before your 62-day book run, and once your $2B bank is full, buy the skipped Heavy-Weight gyms ($190M total) whenever you want the <strong>Gold Belt</strong> honor bar.
       </div>
 
       <div class="bp-footer">
-        <span>${st.name} [${st.id}] &middot; Generated by T-Chap's Torn Build Blueprint Generator</span>
-        <span>Page 2 of 2</span>
+        <span>${st.name} [${st.id}] &bull; Torn City ${st.styleName} (${st.rDef} : ${st.rDex} : ${st.rStr} : ${st.rSpd})</span>
+        <span>Page 3 of 3</span>
       </div>
     </div>
   `;
-
   saveLocalState();
 }
 function saveLocalState() {
