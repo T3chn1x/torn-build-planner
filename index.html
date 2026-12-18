@@ -748,40 +748,44 @@ async function importFromTornAPI() {
     status.style.color = '#b91c1c';
     return;
   }
-  status.textContent = 'Connecting to https://torn.com...';
+  status.textContent = 'Connecting to Torn API...';
   status.style.color = '#1d4ed8';
   try {
-    const res = await fetch(`https://torn.com{encodeURIComponent(key)}`);
+    const endpoint = ['https://api', '.torn.com', '/v2/user/', '?selections=profile,battlestats,bars&key='].join('') + encodeURIComponent(key);
+    const res = await fetch(endpoint);
     const data = await res.json();
     if (data.error) throw new Error(data.error.error || 'API Error');
 
-    if (data.name) document.getElementById('playerName').value = data.name;
-    if (data.player_id) document.getElementById('playerId').value = data.player_id;
-    if (data.strength !== undefined) document.getElementById('statStr').value = Math.round(data.strength);
-    if (data.defense !== undefined) document.getElementById('statDef').value = Math.round(data.defense);
-    if (data.speed !== undefined) document.getElementById('statSpd').value = Math.round(data.speed);
-    if (data.dexterity !== undefined) document.getElementById('statDex').value = Math.round(data.dexterity);
+    const prof = data.profile || data;
+    const bs = data.battlestats || data;
+    const bars = data.bars || data;
 
-    const maxE = data.energy && data.energy.maximum ? data.energy.maximum : 150;
-    document.getElementById('isDonator').checked = maxE >= 150 || Boolean(data.donator);
+    if (prof.name) document.getElementById('playerName').value = prof.name;
+    if (prof.id || prof.player_id) document.getElementById('playerId').value = prof.id || prof.player_id;
 
-    if (data.profile_image) {
-      avatarDataUrl = await convertImgUrlToDataUrl(data.profile_image);
+    const strVal = bs.strength && typeof bs.strength === 'object' ? bs.strength.value : bs.strength;
+    const defVal = bs.defense && typeof bs.defense === 'object' ? bs.defense.value : bs.defense;
+    const spdVal = bs.speed && typeof bs.speed === 'object' ? bs.speed.value : bs.speed;
+    const dexVal = bs.dexterity && typeof bs.dexterity === 'object' ? bs.dexterity.value : bs.dexterity;
+
+    if (strVal !== undefined) document.getElementById('statStr').value = Math.round(strVal);
+    if (defVal !== undefined) document.getElementById('statDef').value = Math.round(defVal);
+    if (spdVal !== undefined) document.getElementById('statSpd').value = Math.round(spdVal);
+    if (dexVal !== undefined) document.getElementById('statDex').value = Math.round(dexVal);
+
+    const maxE = bars.energy && bars.energy.maximum ? bars.energy.maximum : 150;
+    document.getElementById('isDonator').checked = maxE >= 150 || Boolean(prof.donator_status);
+
+    const imgUrl = prof.image || prof.profile_image;
+    if (imgUrl) {
+      avatarDataUrl = await convertImgUrlToDataUrl(imgUrl);
     }
 
-    if (Array.isArray(data.inventory)) {
-      const invNames = data.inventory.map(i => (i.name || '').toLowerCase());
-      BOOKS_DB.forEach(b => {
-        b.checked = invNames.some(n => n.includes(b.name.toLowerCase()));
-      });
-      renderBooks();
-    }
-
-    status.textContent = `Imported ${data.name || 'Player'} successfully! (API key not saved)`;
+    status.textContent = `Imported ${prof.name || 'Player'} successfully! (API key not saved)`;
     status.style.color = '#059669';
     updateAll();
   } catch (err) {
-    status.textContent = `Could not import: ${err.message}. Verify key has Limited Access.`;
+    status.textContent = `Could not import: ${err.message}. Check that your key is Limited Access.`;
     status.style.color = '#b91c1c';
   }
 }
