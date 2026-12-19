@@ -663,10 +663,11 @@
       <div class="gym-grid" id="gymChecklist"></div>
     </div>
 
-    <div class="sec-bar">
+    <div class="sec-bar" style="cursor:pointer;" onclick="toggleSection('sec4Body')">
       <span>4. CHOOSE PLAYSTYLE &amp; TARGET STAT RATIO</span>
+      <span style="font-size:11px;opacity:.9;">Click to Collapse/Expand &nbsp;&#9660;</span>
     </div>
-    <div class="sec-body">
+    <div class="sec-body" id="sec4Body">
       <div class="style-cards" id="styleCards"></div>
       <div class="grid-4">
         <label class="field">Defense Ratio Weight
@@ -1008,6 +1009,7 @@ async function importFromTornAPI() {
     document.getElementById('sec1Body').style.display = 'none';
     document.getElementById('sec2Body').style.display = 'none';
     document.getElementById('sec3Body').style.display = 'none';
+    document.getElementById('sec4Body').style.display = 'none';
 
     status.innerHTML = `Imported <strong>${data.name || 'Player'}</strong> (${ALL_GYMS_DATA[document.getElementById('activeGym').value]?.name || 'Gym'})! <button type="button" class="btn btn-primary" style="padding:4px 10px;font-size:12px;margin-left:6px;" onclick="document.getElementById('liveAdvisor').scrollIntoView({behavior:'smooth'})">See Your Plan Below &darr;</button>`;
     status.style.color = '#059669';
