@@ -1261,7 +1261,7 @@ function updateAll() {
     quickInstruction = `Use <strong>${best.name} (${best[k].toFixed(1)} dots)</strong> for <strong>${adv.pick.label}</strong> (${nextHint}).`;
   }
 
-  document.getElementById('blueprintOutput').innerHTML = `
+  document.getElementById('liveAdvisor').innerHTML = `
     <div style="margin-bottom:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
       <span style="display:inline-block;background:#dc2626;color:#ffffff;font-weight:800;font-size:12px;letter-spacing:0.04em;padding:4px 10px;border-radius:6px;text-transform:uppercase;">&#128680; LIVE TRAIN NEXT ADVISOR</span>
       <span style="font-size:15px;font-weight:700;">Train <span class="train-stat">${adv.pick.label}</span> right now</span>
@@ -1304,7 +1304,7 @@ function updateAll() {
     ? st.selectedBooks.map((b, i) => `<tr><td><strong>${i + 1}. ${b.name}</strong></td><td>${b.effect}</td><td>${b.timing}</td></tr>`).join('')
     : `<tr><td colspan="3" style="color:#64748b;">No books selected in Section 5. Expand Owned Books above to add books.</td></tr>`;
 
-   document.getElementById('liveAdvisor').innerHTML = `
+   document.getElementById('blueprintOutput').innerHTML = `
     <div class="blueprint-page">
       <div class="hero-header">
         <div class="avatar-frame">${avatarHtml}</div>
