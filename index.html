@@ -590,6 +590,126 @@
       <span style="font-size:11px;opacity:.9;">Click to Collapse/Expand &nbsp;&#9660;</span>
     </div>
     <div class="sec-body" id="sec3Body">
+            <div class="grid-3">
+        <label class="field">Current Active Training Gym
+          <select id="activeGym" onchange="updateAll()">
+            <optgroup label="Lightweight Gyms (Tier 1)">
+              <option value="premier" selected>Premier Fitness (Str 2.0 / Spd 2.0 / Def 2.0 / Dex 2.0)</option>
+              <option value="averagejoes">Average Joes (Str 2.4 / Spd 2.4 / Def 2.8 / Dex 2.4)</option>
+              <option value="woodys">Woody's Workout (Str 2.8 / Spd 3.2 / Def 3.0 / Dex 2.8)</option>
+              <option value="beachbobs">Beach Bobs (Str 3.2 / Spd 3.2 / Def 3.2 / Dex 3.0)</option>
+              <option value="silver">Silver Gym (Str 3.4 / Spd 3.6 / Def 3.4 / Dex 3.2)</option>
+              <option value="pourfemme">Pour Femme (Str 3.4 / Spd 3.6 / Def 3.6 / Dex 3.8)</option>
+              <option value="davies">Davies Den (Str 3.7 / Spd 3.7 / Def 3.7 / Dex 3.7)</option>
+              <option value="global">Global Gym (Str 4.0 / Spd 4.0 / Def 4.0 / Dex 4.0)</option>
+            </optgroup>
+            <optgroup label="Middleweight Gyms (Tier 2)">
+              <option value="knuckledusters">Knuckle Dusters (Str 4.8 / Spd 4.4 / Def 4.0 / Dex 4.2)</option>
+              <option value="pioneer">Pioneer Fitness (Str 4.4 / Spd 4.6 / Def 4.8 / Dex 4.4)</option>
+              <option value="anarchy">Anarchy (Str 5.0 / Spd 4.6 / Def 5.2 / Dex 4.6)</option>
+              <option value="core">Core (Str 5.0 / Spd 5.2 / Def 5.0 / Dex 5.0)</option>
+              <option value="racing">Racing Fitness (Str 5.0 / Spd 5.4 / Def 4.8 / Dex 5.2)</option>
+              <option value="complete">Complete Cardio (Str 5.5 / Spd 5.8 / Def 5.5 / Dex 5.2)</option>
+              <option value="legs">Legs, Bums and Tums (Str 5.6 / Spd 5.6 / Def 5.8 / Dex 5.8)</option>
+              <option value="deepburn">Deep Burn (Str 6.0 / Spd 6.0 / Def 6.0 / Dex 6.0)</option>
+            </optgroup>
+            <optgroup label="Heavyweight Gyms (Tier 3)">
+              <option value="apollo">Apollo (Str 6.0 / Spd 6.0 / Def 6.2 / Dex 6.2)</option>
+              <option value="gunshop">Gun Shop (Str 6.6 / Spd 6.4 / Def 6.2 / Dex 6.2)</option>
+              <option value="force">Force Training (Str 6.4 / Spd 6.6 / Def 6.4 / Dex 6.8)</option>
+              <option value="chachas">Cha Cha's (Str 6.4 / Spd 6.4 / Def 6.8 / Dex 7.0)</option>
+              <option value="atlas">Atlas (Str 7.0 / Spd 6.4 / Def 6.4 / Dex 6.5)</option>
+              <option value="lastround">Last Round (Str 6.8 / Spd 7.0 / Def 6.5 / Dex 6.5)</option>
+              <option value="edge">The Edge (Str 6.8 / Spd 6.8 / Def 7.0 / Dex 7.0)</option>
+              <option value="georges">George's (7.3 All Stats)</option>
+            </optgroup>
+            <optgroup label="Specialist Gyms (Tier 4)">
+              <option value="balboas">Balboas Gym (7.5 Def / 7.5 Dex)</option>
+              <option value="frontline">Frontline Fitness (7.5 Str / 7.5 Spd)</option>
+              <option value="gym3000">Gym 3000 (8.0 Str)</option>
+              <option value="isoyamas">Mr. Isoyama's (8.0 Def)</option>
+              <option value="totalrebound">Total Rebound (8.0 Spd)</option>
+              <option value="elites">The Elites (8.0 Dex)</option>
+              <option value="sportsscience">The Sports Science Lab (9.0 All Stats — 150 Xanax Cap)</option>
+            </optgroup>
+          </select>
+        </label>
+        <label class="field">Next Unbought Gym % Progress
+          <input type="number" id="nextGymPct" value="0" min="0" max="100" oninput="updateAll()" />
+        </label>
+        <label class="field">Company / Job Path
+          <select id="companyPerk" onchange="updateAll()">
+            <option value="none" selected>Other / No Gym XP Perk</option>
+            <option value="music">3★+ Music Store (+30% Gym XP Unlock Speed)</option>
+            <option value="edu_music">Education → Principal (-10% Edu) then 8★ Music Store</option>
+            <option value="fitness">10★ Fitness Center (+3% Raw Gym Gains)</option>
+            <option value="strip">7★+ Ladies/Gents Strip Club (+10% Def/Dex Gains)</option>
+            <option value="an">10★ Adult Novelties (2x eDVD Happy Jump up to 800k)</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <label class="field">Avg Faction Steadfast Gym Bonus (%)
+          <input type="number" id="steadfastPct" value="0" min="0" max="30" oninput="updateAll()" />
+        </label>
+        <label class="field">Current Cash on Hand ($ Millions)
+          <input type="number" id="cashMillions" value="0" min="0" oninput="updateAll()" />
+        </label>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:#334155;margin-top:12px;">
+        Heavy-Weight Gyms Status (Check <em>Unlocked</em> if bar is 100%, and <em>Paid</em> if fee was purchased):
+      </div>
+      <div class="gym-grid" id="gymChecklist"></div>
+    </div>
+
+    <div class="sec-bar">
+      <span>4. CHOOSE PLAYSTYLE &amp; TARGET STAT RATIO</span>
+    </div>
+    <div class="sec-body">
+      <div class="style-cards" id="styleCards"></div>
+      <div class="grid-4">
+        <label class="field">Defense Ratio Weight
+          <input type="number" id="rDef" value="100" min="0" max="100" oninput="setCustomStyle()" />
+        </label>
+        <label class="field">Dexterity Ratio Weight
+          <input type="number" id="rDex" value="80" min="0" max="100" oninput="setCustomStyle()" />
+        </label>
+        <label class="field">Strength Ratio Weight
+          <input type="number" id="rStr" value="72" min="0" max="100" oninput="setCustomStyle()" />
+        </label>
+        <label class="field">Speed Ratio Weight
+          <input type="number" id="rSpd" value="72" min="0" max="100" oninput="setCustomStyle()" />
+        </label>
+      </div>
+    </div>
+
+    <button type="button" class="book-drawer-toggle" onclick="toggleBookDrawer()">
+      <span>5. OWNED BOOKS LIBRARY (CLICK TO EXPAND / SELECT BOOKS)</span>
+      <span><span class="badge-count" id="bookCountBadge">0 Books Selected</span> &nbsp;▼</span>
+    </button>
+    <div class="book-drawer-body" id="bookDrawerBody">
+      <div class="book-grid" id="bookGrid"></div>
+    </div>
+
+    <div class="action-bar">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-primary" onclick="saveAsPDF()">&#128190; Save / Download PDF</button>
+        <button class="btn btn-emerald" onclick="copyDiscordSummary()">Copy Discord Summary</button>
+        <button class="btn btn-outline" onclick="copyBuildCode()">Copy Shareable Build Code</button>
+        <button class="btn btn-outline" onclick="importBuildCode()">Load Build Code</button>
+      </div>
+      <span id="toastMsg" style="font-size:12px;font-weight:700;color:#059669;"></span>
+    </div>
+  </div>
+
+  <div class="advisor-banner no-print" id="liveAdvisor"></div>
+  <div class="guide-divider no-print">&darr; Your Custom Build Guide &amp; Roadmap Is Generated Below &darr;</div>
+  <div id="blueprintOutput"></div>
+
+</div>
+
+<script>
+
 
 
 const PLAYSTYLES = [
